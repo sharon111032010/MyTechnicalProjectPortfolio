@@ -217,25 +217,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const total = summary.reduce((n, s) => n + s.files, 0);
     document.getElementById('feat-count').textContent = featured.length;
+    document.getElementById('subject-count').textContent = summary.length;
     document.getElementById('file-count').textContent = total.toLocaleString();
 
     renderFeatured();
 
-    // 目錄與分頁
-    const toc = document.getElementById('toc');
+    // 科目分頁
     const tabs = document.getElementById('tabs');
     for (const s of summary) {
-        const nFeat = featured.filter(f => f.subject === s.id).length;
-        const li = document.createElement('li');
-        li.innerHTML = `<a href="#${s.id}">${escapeHtml(s.name)}${nFeat ? `<span class="star" title="${nFeat} 件精選">★${nFeat}</span>` : ''}<span class="n">${s.files}</span></a>`;
-        li.querySelector('a').addEventListener('click', async e => {
-            e.preventDefault();
-            await openSubject(s.id);
-            history.replaceState(null, '', '#' + s.id);
-            document.getElementById('all').scrollIntoView({ behavior: 'smooth' });
-        });
-        toc.appendChild(li);
-
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.id = s.id;

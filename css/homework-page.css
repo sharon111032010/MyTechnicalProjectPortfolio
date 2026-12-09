@@ -8,7 +8,7 @@
     --rose: #FF6B6B;
     --rose-deep: #E2505A;
     --blush: #FFE4EA;
-    --serif: 'Noto Serif TC', 'Songti TC', serif;
+    --serif: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     --mono: 'JetBrains Mono', Menlo, Consolas, monospace;
 }
 body.hw-page { background: var(--paper); color: var(--ink); }
@@ -23,7 +23,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     padding: 72px 0 64px; border-bottom: 1px solid var(--rule);
 }
 .intro h1 {
-    font-family: var(--serif); font-weight: 900; font-size: clamp(56px, 8vw, 104px);
+    font-family: var(--serif); font-weight: 700; font-size: clamp(56px, 8vw, 104px);
     line-height: 1; letter-spacing: 2px; color: var(--ink);
 }
 .intro h1 span { display: block; font-size: 0.34em; letter-spacing: 1px; font-weight: 700; color: var(--rose); margin-top: 20px; font-variant-numeric: tabular-nums; }
@@ -57,7 +57,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* ---------- 區塊標題 ---------- */
 .section { padding: 80px 0 20px; scroll-margin-top: 70px; }
-.section > .wrap > h2 { font-family: var(--serif); font-size: 40px; font-weight: 900; }
+.section > .wrap > h2 { font-family: var(--serif); font-size: 40px; font-weight: 700; }
 .section > .wrap > .sub { color: var(--ink-soft); margin-top: 10px; max-width: 36em; }
 .group { margin-top: 56px; }
 .group h3.group-title {
@@ -104,7 +104,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .meta { font-size: 13px; color: var(--ink-soft); }
 .meta b { color: var(--rose-deep); font-weight: 700; margin-right: 8px; }
 .work h4 { font-size: 21px; font-weight: 700; margin: 8px 0 8px; line-height: 1.4; }
-.work .lead-title { font-family: var(--serif); font-size: 32px; font-weight: 900; }
+.work .lead-title { font-family: var(--serif); font-size: 32px; font-weight: 700; }
 .work p { color: var(--ink-soft); font-size: 15px; line-height: 1.85; }
 .work .stack { font-size: 13px; color: var(--ink-soft); margin-top: 12px; }
 .work .stack::before { content: "使用技術："; color: var(--ink); }
@@ -131,7 +131,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     min-height: 220px; margin-bottom: 90px;
 }
 .binder-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
-.binder-head h3 { font-family: var(--serif); font-size: 26px; font-weight: 900; }
+.binder-head h3 { font-family: var(--serif); font-size: 26px; font-weight: 700; }
 .binder-head p { color: var(--ink-soft); font-size: 14px; margin-top: 4px; max-width: 40em; }
 .binder .search { border-radius: 999px; border: 1px solid var(--rule); padding: 9px 16px; min-width: 260px; font: inherit; font-size: 14px; }
 .binder .search:focus { outline: none; border-color: var(--rose); }
@@ -160,3 +160,20 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @media (max-width: 720px) { main.hw-main { padding-top: 96px; } }
 #all .binder { margin-bottom: 0; }
 #featured { padding-bottom: 100px; }
+
+/* ---------- 開頭（沿用原本的粉紅漸層版） ---------- */
+.hw-hero {
+    background: linear-gradient(135deg, #fff 0%, var(--border-color) 55%, var(--link-color) 100%);
+    padding: 64px 0 52px;
+}
+.hw-hero .eyebrow { color: var(--accent-color); font-weight: 600; font-size: 14px; letter-spacing: .5px; }
+.hw-hero h1 { font-size: 44px; margin: 6px 0 12px; }
+.hw-hero .lead { max-width: 720px; color: #555; font-size: 17px; }
+.hw-hero .lead strong { color: var(--accent-color); }
+.hw-hero .stat { background: rgba(255,255,255,.85); }
+.hero-links { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+#all { padding-top: 64px; }
+@media (max-width: 640px) {
+    .hw-hero { padding: 40px 0 32px; }
+    .hw-hero h1 { font-size: 34px; }
+}
