@@ -42,7 +42,7 @@
   "id": "python",
   "name": "Python",
   "desc": "資料結構、資訊安全、多媒體程式設計、作業系統多執行緒、人工智慧、選課系統、聊天機器人等",
-  "files": 238,
+  "files": 180,
   "folders": [
    "5_machine_learning",
    "chatBot",
@@ -68,7 +68,7 @@
   "id": "web",
   "name": "網頁設計",
   "desc": "HTML/CSS 基礎、網頁設計期末專案、Angular 與 RxJS 練習",
-  "files": 590,
+  "files": 589,
   "folders": [
    "0526_web",
    "113_1WebProject",

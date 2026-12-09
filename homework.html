@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="陳雪葶五專五年的作業整理：精選網頁與程式作品，以及依科目分類的完整作業與程式碼。">
     <title>五專作業 - 陳雪葶作品集</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%91%A9%E2%80%8D%F0%9F%92%BB</text></svg>">
     <link rel="stylesheet" href="./css/homework.css">
@@ -11,153 +12,58 @@
 <body>
     <div id="nav-placeholder"></div>
 
-    <main class="container hw-main">
-        <section class="page-hero">
-            <h1>五專作業</h1>
-            <p>國立臺中科技大學資訊工程系五專部（2021 年入學）各學期的課堂作業、練習、考試與專題，依科目整理。點選科目展開資料夾，點檔名就能直接看程式碼；網頁作業可以直接開啟執行畫面。</p>
-            <div class="stats" id="stats"></div>
-        </section>
-
-        <section class="subject-grid" id="subjects">
-            <p class="hint">載入中…</p>
-        </section>
-
-        <section class="panel" id="panel" hidden>
-            <div class="panel-head">
-                <h2 id="panel-title"></h2>
-                <input class="search" id="search" type="search" placeholder="搜尋這個科目的檔名…">
+    <main class="hw-main">
+        <section class="hw-hero">
+            <div class="container">
+                <p class="eyebrow">2021 – 2026 · 國立臺中科技大學 資訊工程系 五專部</p>
+                <h1>五專作業</h1>
+                <p class="lead">五年來的課堂作業、練習與競賽作品。上半部是挑出來、可以完整展示的<strong>精選作品</strong>，能直接開網頁或看程式；下半部是依科目整理的<strong>全部作業</strong>。</p>
+                <div class="stats" id="stats"></div>
+                <div class="hero-links">
+                    <a href="#featured" class="btn">看精選作品</a>
+                    <a href="#all" class="btn ghost">瀏覽全部作業</a>
+                </div>
             </div>
-            <div id="tree"></div>
+        </section>
+
+        <section class="container block" id="featured">
+            <div class="block-head">
+                <div>
+                    <h2>精選作品</h2>
+                    <p class="hint">完整、可以直接展示的作業。網頁作品可以直接開啟操作，程式作品附程式碼。</p>
+                </div>
+                <div class="chips" id="feat-filter">
+                    <button class="chip active" data-kind="all">全部</button>
+                    <button class="chip" data-kind="web">網頁作品</button>
+                    <button class="chip" data-kind="code">程式作品</button>
+                    <button class="chip" data-kind="doc">競賽</button>
+                </div>
+            </div>
+            <div class="feat-grid" id="feat-grid"><p class="hint">載入中…</p></div>
+        </section>
+
+        <section class="container block" id="all">
+            <div class="block-head">
+                <div>
+                    <h2>全部作業</h2>
+                    <p class="hint">點選科目展開資料夾，點檔名看程式碼。標 <span class="star-tag">⭐ 精選</span> 的是上面的精選作品。</p>
+                </div>
+            </div>
+            <div class="subject-grid" id="subjects"><p class="hint">載入中…</p></div>
+
+            <div class="panel" id="panel" hidden>
+                <div class="panel-head">
+                    <h3 id="panel-title"></h3>
+                    <input class="search" id="search" type="search" placeholder="搜尋這個科目的檔名…">
+                </div>
+                <div id="tree"></div>
+            </div>
         </section>
     </main>
 
     <div id="footer-placeholder"></div>
 
     <script src="./js/hw-common.js"></script>
-    <script>
-    // 共用的導覽列和頁腳（和首頁同一份）
-    function loadFragment(path, id, done) {
-        fetch(path).then(r => r.text()).then(html => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.innerHTML = html;
-            if (done) done();
-        });
-    }
-    document.addEventListener('DOMContentLoaded', () => {
-        loadFragment('./loadingPort/nav.html', 'nav-placeholder', () => {
-            const a = document.querySelector('.nav-links a[href="homework.html"]');
-            if (a) a.classList.add('active');
-        });
-        loadFragment('./loadingPort/footer.html', 'footer-placeholder');
-    });
-    </script>
-
-    <script>
-    let summary = [];
-    let current = null;      // 目前科目的 _index.json
-    let flatList = [];       // 搜尋用的檔案清單
-
-    function extBadge(name) {
-        const ext = extOf(name);
-        return `<span class="ext ${kindOf(ext)}">${escapeHtml(ext || 'file')}</span>`;
-    }
-    function countFiles(items) {
-        return items.reduce((n, x) => n + (x.c ? countFiles(x.c) : 1), 0);
-    }
-
-    // 資料夾展開時才產生內容，避免一次塞幾千個節點
-    function buildList(items, base) {
-        const ul = document.createElement('ul');
-        for (const it of items) {
-            const li = document.createElement('li');
-            const path = base + '/' + it.n;
-            if (it.c) {
-                const d = document.createElement('details');
-                const label = it.l && it.l !== it.n ? `${escapeHtml(it.l)}<span class="sub">${escapeHtml(it.n)}</span>` : escapeHtml(it.n);
-                d.innerHTML = `<summary>📁 ${label}<span class="sub">${countFiles(it.c)} 個檔案</span></summary>`;
-                d.addEventListener('toggle', () => {
-                    if (d.open && !d.dataset.built) { d.appendChild(buildList(it.c, path)); d.dataset.built = 1; }
-                }, { once: false });
-                li.appendChild(d);
-            } else {
-                li.className = 'file';
-                li.innerHTML = `${extBadge(it.n)}<a href="${viewerLink(path)}">${escapeHtml(it.n)}</a>`;
-            }
-            ul.appendChild(li);
-        }
-        return ul;
-    }
-    function flatten(items, base, out) {
-        for (const it of items) {
-            const p = base + '/' + it.n;
-            if (it.c) flatten(it.c, p, out); else out.push(p);
-        }
-        return out;
-    }
-
-    function renderTree() {
-        const box = document.getElementById('tree');
-        box.innerHTML = '';
-        const ul = buildList(current.tree, 'hw/' + current.id);
-        ul.className = 'tree';
-        box.appendChild(ul);
-        // 檔案少的科目直接全部展開第一層
-        if (flatList.length <= 20) ul.querySelectorAll(':scope > li > details').forEach(d => d.open = true);
-    }
-    function renderSearch(q) {
-        const box = document.getElementById('tree');
-        const base = 'hw/' + current.id + '/';
-        const hits = flatList.filter(p => p.slice(base.length).toLowerCase().includes(q.toLowerCase()));
-        if (!hits.length) { box.innerHTML = '<p class="hint">找不到符合的檔案</p>'; return; }
-        const shown = hits.slice(0, 300);
-        box.innerHTML = `<p class="hint">找到 ${hits.length} 個檔案${hits.length > 300 ? '（只顯示前 300 個）' : ''}</p>` +
-            '<ul class="tree">' + shown.map(p => {
-                const rel = p.slice(base.length);
-                return `<li class="file">${extBadge(rel)}<a href="${viewerLink(p)}">${escapeHtml(rel)}</a></li>`;
-            }).join('') + '</ul>';
-    }
-
-    async function openSubject(id, scroll) {
-        document.querySelectorAll('.subject-card').forEach(c => c.classList.toggle('active', c.dataset.id === id));
-        const panel = document.getElementById('panel');
-        panel.hidden = false;
-        document.getElementById('tree').innerHTML = '<p class="hint">載入中…</p>';
-        const res = await fetch('hw/' + encodeURIComponent(id) + '/_index.json');
-        current = await res.json();
-        flatList = flatten(current.tree, 'hw/' + current.id, []);
-        document.getElementById('panel-title').textContent = current.name;
-        document.getElementById('search').value = '';
-        renderTree();
-        if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
-        if (scroll) panel.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    document.getElementById('search').addEventListener('input', e => {
-        const q = e.target.value.trim();
-        q ? renderSearch(q) : renderTree();
-    });
-
-    (async () => {
-        summary = await (await fetch('hw/summary.json')).json();
-        const total = summary.reduce((n, s) => n + s.files, 0);
-        document.getElementById('stats').innerHTML =
-            `<div class="stat"><b>${summary.length}</b><span>個科目</span></div>` +
-            `<div class="stat"><b>${total.toLocaleString()}</b><span>個檔案</span></div>` +
-            `<div class="stat"><b>2021–2026</b><span>五專五年</span></div>`;
-        const grid = document.getElementById('subjects');
-        grid.innerHTML = '';
-        for (const s of summary) {
-            const b = document.createElement('button');
-            b.className = 'subject-card';
-            b.dataset.id = s.id;
-            b.innerHTML = `<h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.desc)}</p><span class="count">${s.files} 個檔案</span>`;
-            b.addEventListener('click', () => openSubject(s.id, true));
-            grid.appendChild(b);
-        }
-        const id = location.hash.slice(1);
-        if (summary.some(s => s.id === id)) openSubject(id, true);
-    })();
-    </script>
+    <script src="./js/homework.js"></script>
 </body>
 </html>

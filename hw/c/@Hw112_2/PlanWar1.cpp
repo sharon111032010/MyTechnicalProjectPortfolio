@@ -5,42 +5,42 @@
 #include<string>
 using namespace std;
 
-//¿ò¼Ü½á¹¹£¬ÀýÈç£ºµÐ·½·É»ú£¬²¼¾ÖµÈ 
+//框架结构，例如：敌方飞机，布局等 
 typedef struct Frame
 {
     COORD position[2];
     int flag;
 }Frame;
 
-//ÉèÖÃ×ø±êµãCOORD£ºx£¬y 
+//设置坐标点COORD：x，y 
 void SetPos(COORD a)
 {
     HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
     SetConsoleCursorPosition(out, a);
 }
 
-// ÉèÖÃºá×Ý×ø±ê x£¬y 
+// 设置横纵坐标 x，y 
 void SetPos(int i, int j)
 {
     COORD pos = { i, j };
     SetPos(pos);
 }
-//Òþ²Ø¹â±ê 
+//隐藏光标 
 void HideCursor()
 {
     CONSOLE_CURSOR_INFO cursor_info = { 1, 0 };
     SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursor_info);
 }
 
-/*»­±ÊÉèÖÃ*/ 
-//ÐÐÌî³ä 
+/*画笔设置*/ 
+//行填充 
 void drawRow(int m, int n1, int n2, char ch)
 {
     SetPos(n1, m);
     for (int i = 0; i <= (n2 - n1); i++)
         cout << ch;
 }
-//ÔÚa, b ×Ý×ø±êÏàÍ¬µÄÇ°ÌáÏÂ£¬°Ñ×ø±ê [a, b] Ö®¼äÌî³äÎª ch
+//在a, b 纵坐标相同的前提下，把坐标 [a, b] 之间填充为 ch
 void drawRow(COORD a, COORD b, char ch)
 {
     if (a.Y == b.Y)
@@ -53,7 +53,7 @@ void drawRow(COORD a, COORD b, char ch)
     }
 }
 
-//°ÑµÚxÁÐ£¬[y1, y2] Ö®¼äµÄ×ø±êÌî³äÎª ch
+//把第x列，[y1, y2] 之间的坐标填充为 ch
 void drawCol(int x, int y1, int y2, char ch)
 {
     int y = y1;
@@ -64,7 +64,7 @@ void drawCol(int x, int y1, int y2, char ch)
         y++;
     }
 }
-//ÔÚa, b ºá×ø±êÏàÍ¬µÄÇ°ÌáÏÂ£¬°Ñ×ø±ê [a, b] Ö®¼äÌî³äÎª ch
+//在a, b 横坐标相同的前提下，把坐标 [a, b] 之间填充为 ch
 void drawCol(COORD a, COORD b, char ch)
 {
     if (a.X == b.X)
@@ -72,14 +72,14 @@ void drawCol(COORD a, COORD b, char ch)
     else
     {
         SetPos(0, 25);
-        cout << "error code 02£ºÎÞ·¨Ìî³äÁÐ£¬ÒòÎªÁ½¸ö×ø±êµÄºá×ø±ê(y)²»ÏàµÈ";
+        cout << "error code 02：无法填充列，因为两个坐标的横坐标(y)不相等";
         system("pause");
     }
 }
 
-/*»­ÏàÓ¦¶ÔÏó£º·É»ú£¬µÐ»ú£¬×Óµ¯*/ 
-//×óÉÏ½Ç×ø±ê¡¢ÓÒÏÂ½Ç×ø±ê¡¢ÓÃrowÌî³äÐÐ¡¢ÓÃcolÌî³äÁÐ
-//ÖØÔØ 
+/*画相应对象：飞机，敌机，子弹*/ 
+//左上角坐标、右下角坐标、用row填充行、用col填充列
+//重载 
 void drawFrame(COORD a, COORD  b, char row, char col)
 {
     drawRow(a.Y, a.X + 1, b.X - 1, row);
@@ -100,7 +100,7 @@ void drawFrame(Frame frame, char row, char col)
     drawFrame(a, b, row, col);
 }
 
-//ÓÎÏ·½çÃæ»æÖÆ 
+//游戏界面绘制 
 void drawPlaying()
 {
     drawFrame(0, 0, 48, 24, '=', '|');//   draw map frame;
@@ -109,26 +109,26 @@ void drawPlaying()
     drawFrame(49, 9, 79, 20, '-', '|');//  draw operate frame
     drawFrame(49, 20, 79, 24, '-', '|');// draw other message frame
     SetPos(52, 6);
-    cout << "µÃ·Ö£º";
+    cout << "得分：";
     SetPos(52, 7);
-    cout << "³ÆºÅ£º";
+    cout << "称号：";
     SetPos(52, 10);
-    cout << "²Ù×÷·½Ê½£º";
+    cout << "操作方式：";
     SetPos(52, 12);
-    cout << "  a,s,d,w ¿ØÖÆÕ½»úÒÆ¶¯¡£";
+    cout << "  a,s,d,w 控制战机移动。";
     SetPos(52, 14);
-    cout << "  p ÔÝÍ£ÓÎÏ·¡£";
+    cout << "  p 暂停游戏。";
     SetPos(52, 16);
-    cout << "  e ÍË³öÓÎÏ·¡£";
+    cout << "  e 退出游戏。";
 }
 
-//ÔÚ[a, b)Ö®¼ä²úÉúÒ»¸öËæ»úÕûÊý
+//在[a, b)之间产生一个随机整数
 int random(int a, int b)
 {
     int c = (rand() % (a - b)) + a;
     return c;
 }
-//ÔÚÁ½¸ö×ø±ê°üÀ¨µÄ¾ØÐÎ¿òÄÚËæ»ú²úÉúÒ»¸ö×ø±ê
+//在两个坐标包括的矩形框内随机产生一个坐标
 COORD random(COORD a, COORD b)
 {
     int x = random(a.X, b.X);
@@ -137,7 +137,7 @@ COORD random(COORD a, COORD b)
     return c;
 }
 
-//ÅÐ¶ÏÁ½¸öframe¶ÔÏóÊÇ·ñÅö×² 
+//判断两个frame对象是否碰撞 
 bool  judgeCoordInFrame(Frame frame, COORD spot)
 {
     if (spot.X >= frame.position[0].X)
@@ -148,7 +148,7 @@ bool  judgeCoordInFrame(Frame frame, COORD spot)
     return false;
 }
 
-//´òÓ¡×ø±ê 
+//打印坐标 
 void printCoord(COORD a)
 {
     cout << "( " << a.X << " , " << a.Y << " )";
@@ -160,15 +160,15 @@ void printFrameCoord(Frame a)
     printCoord(a.position[1]);
 }
 
-//ÓÎÏ·µÇÂ½½çÃæ»æÖÆ 
+//游戏登陆界面绘制 
 int drawMenu()
 {
     SetPos(30, 1);
-    cout << "·É»ú´óÕ½-Áõ¾§¾§";
+    cout << "飞机大战-刘晶晶";
     drawRow(3, 0, 79, '-');
     drawRow(5, 0, 79, '-');
     SetPos(28, 4);
-    cout << "w ºÍ s Ñ¡Ôñ£¬ k È·¶¨";
+    cout << "w 和 s 选择， k 确定";
     SetPos(15, 11);
     cout << "1. Easy Mode";
     SetPos(15, 13);
@@ -176,9 +176,9 @@ int drawMenu()
     drawRow(20, 0, 79, '-');
     drawRow(22, 0, 79, '-');
     SetPos(47, 11);
-    cout << "µÐÈËÊôÐÔ£º";
+    cout << "敌人属性：";
     SetPos(51, 13);
-    cout << "ÓÐ×Å½ÏÂýµÄÒÆ¶¯ËÙ¶È¡£";
+    cout << "有着较慢的移动速度。";
     SetPos(24, 21);
     int j = 11;
     SetPos(12, j);
@@ -196,16 +196,16 @@ int drawMenu()
                 if (j == 13)
                 {
                     SetPos(12, j);
-                    cout << "¡¡";
+                    cout << "　";
                     j = 11;
                     SetPos(12, j);
                     cout << ">>";
                     SetPos(51, 13);
-                    cout << "¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡";
+                    cout << "　　　　　　　　　　　　";
                     SetPos(47, 11);
-                    cout << "µÐÈËÊôÐÔ£º";
+                    cout << "敌人属性：";
                     SetPos(51, 13);
-                    cout << "ÓÐ×Å½ÏÂýµÄÒÆ¶¯ËÙ¶È¡£";
+                    cout << "有着较慢的移动速度。";
                 }
                 break;
             }
@@ -214,16 +214,16 @@ int drawMenu()
                 if (j == 11)
                 {
                     SetPos(12, j);
-                    cout << "¡¡";
+                    cout << "　";
                     j = 13;
                     SetPos(12, j);
                     cout << ">>";
                     SetPos(51, 13);
-                    cout << "¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡";
+                    cout << "　　　　　　　　　　　　　　";
                     SetPos(47, 11);
-                    cout << "µÐÈËÊôÐÔ£º";
+                    cout << "敌人属性：";
                     SetPos(51, 13);
-                    cout << "ÒÆ¶¯ËÙ¶È½Ï¿ì¡£";
+                    cout << "移动速度较快。";
                 }
                 break;
             }
@@ -237,27 +237,27 @@ int drawMenu()
     }
 }
 
-/*ÓÎÏ·Àà*/
+/*游戏类*/
 class Game
 {
 public:
-    COORD position[10]; //·É»ú×ø±êÊý×é 
-    COORD bullet[10]; //×Óµ¯ 
-    Frame enemy[8];  //µÐ·½·É»úËæ»ú¸öÊý 
-    int score;  //µÃ·Ö 
-    int rank;   //ÆÀ¼¶ 
+    COORD position[10]; //飞机坐标数组 
+    COORD bullet[10]; //子弹 
+    Frame enemy[8];  //敌方飞机随机个数 
+    int score;  //得分 
+    int rank;   //评级 
     int rankf;
     string title;
     int flag_rank;
 
     Game();
 
-    //³õÊ¼»¯ËùÓÐ
+    //初始化所有
     void initPlane();
     void initBullet();
     void initEnemy();
 
-    //³õÊ¼»¯ÆäÖÐÒ»¸ö
+    //初始化其中一个
     //void initThisBullet( COORD );
     //void initThisEnemy( Frame );
 
@@ -265,7 +265,7 @@ public:
     void bulletMove();
     void enemyMove();
 
-    //Ìî³äËùÓÐ
+    //填充所有
     void drawPlane();
     void drawPlaneToNull();
     void drawBullet();
@@ -273,7 +273,7 @@ public:
     void drawEnemy();
     void drawEnemyToNull();
 
-    //Ìî³äÆäÖÐÒ»¸ö
+    //填充其中一个
     void drawThisBulletToNull(COORD);
     void drawThisEnemyToNull(Frame);
 
@@ -299,7 +299,7 @@ Game::Game()
     flag_rank = 0;
 }
 
-//·É»ú³õÊ¼»¯-------------------- 
+//飞机初始化-------------------- 
 void Game::initPlane()
 {
     COORD centren = { 39, 22 };
@@ -316,7 +316,7 @@ void Game::initPlane()
     position[9].Y = centren.Y + 1;
 
 }
-//»­·É»ú 
+//画飞机 
 void Game::drawPlane()
 {
     for (int i = 0; i < 10; i++)
@@ -336,7 +336,7 @@ void Game::drawPlane()
             cout << ">";
     }
 }
-//·É»úÇå¿Õ 
+//飞机清空 
 void Game::drawPlaneToNull()
 {
     for (int i = 0; i < 10; i++)
@@ -346,13 +346,13 @@ void Game::drawPlaneToNull()
     }
 }
 
-//×Óµ¯³õÊ¼»¯ 
+//子弹初始化 
 void Game::initBullet()
 {
     for (int i = 0; i < 10; i++)
         bullet[i].Y = 30;
 }
-//»­×Óµ¯ 
+//画子弹 
 void Game::drawBullet()
 {
     for (int i = 0; i < 10; i++)
@@ -364,7 +364,7 @@ void Game::drawBullet()
         }
     }
 }
-//×Óµ¯Çå³ý 
+//子弹清除 
 void Game::drawBulletToNull()
 {
     for (int i = 0; i < 10; i++)
@@ -376,7 +376,7 @@ void Game::drawBulletToNull()
         }
 }
 
-//³õÊ¼»¯µÐ»ú 
+//初始化敌机 
 void Game::initEnemy()
 {
     COORD a = { 1, 1 };
@@ -389,7 +389,7 @@ void Game::initEnemy()
     }
 
 }
-//»­µÐ»ú 
+//画敌机 
 void Game::drawEnemy()
 {
     for (int i = 0; i < 8; i++){
@@ -399,7 +399,7 @@ void Game::drawEnemy()
 		drawRow(enemy[i].position[0].Y+1, enemy[i].position[0].X+1, enemy[i].position[0].X+1, '|');
 		}
 }
-//µÐ»úÇå³ý 
+//敌机清除 
 void Game::drawEnemyToNull()
 {
     for (int i = 0; i < 8; i++)
@@ -411,13 +411,13 @@ void Game::drawEnemyToNull()
     }
 }
 
-//ÓÎÏ·ÔÝÍ£ 
+//游戏暂停 
 void Game::Pause()
 {
     SetPos(61, 2);
     cout << "               ";
     SetPos(61, 2);
-    cout << "ÔÝÍ£ÖÐ...";
+    cout << "暂停中...";
     char c = _getch();
     while (c != 'p')
         c = _getch();
@@ -425,7 +425,7 @@ void Game::Pause()
     cout << "         ";
 }
 
-//ÒÆ¶¯·É»ú 
+//移动飞机 
 void Game::planeMove(char x)
 {
     if (x == 'a')
@@ -449,7 +449,7 @@ void Game::planeMove(char x)
                 position[i].Y -= 1;
 }
 
-//×Óµ¯ÒÆ¶¯ 
+//子弹移动 
 void Game::bulletMove()
 {
     for (int i = 0; i < 10; i++)
@@ -468,7 +468,7 @@ void Game::bulletMove()
     }
 }
 
-//µÐ»úÒÆ¶¯ 
+//敌机移动 
 void Game::enemyMove()
 {
     for (int i = 0; i < 8; i++)
@@ -478,7 +478,7 @@ void Game::enemyMove()
 
         if (24 == enemy[i].position[1].Y)
         {
-        	//·É»ú·É³ö»­Ãæ£¬¿Û·Ö 
+        	//飞机飞出画面，扣分 
         	score -= 1; 
             COORD a = { 1, 1 };
             COORD b = { 45, 3 };
@@ -489,7 +489,7 @@ void Game::enemyMove()
     }
 }
 
-//·É»úÅÐ¾ö£º×¹»ÙÅÐ¶Ï 
+//飞机判决：坠毁判断 
 void Game::judgePlane()
 {
     for (int i = 0; i < 8; i++)
@@ -497,7 +497,7 @@ void Game::judgePlane()
             if (judgeCoordInFrame(enemy[i], position[j]))
             {
                 SetPos(62, 1);
-                cout << "×¹»Ù";
+                cout << "坠毁";
                 drawFrame(enemy[i], '+', '+');
                 Sleep(1000);
                 GameOver();
@@ -520,14 +520,14 @@ void Game::drawThisEnemyToNull(Frame f)
 	drawRow(f.position[0].Y+1, f.position[0].X+1, f.position[0].X+1, ' ');	
 }
 
-// µÐ»úÅÐ¾ö£º»÷ÖÐ¼Ó·Ö 
+// 敌机判决：击中加分 
 void Game::judgeEnemy()
 {
     for (int i = 0; i < 8; i++)
         for (int j = 0; j < 10; j++)
             if (judgeCoordInFrame(enemy[i], bullet[j]))
             {
-            	//»÷ÖÐ£¬¼Ó·Ö 
+            	//击中，加分 
                 score += 1;
                 drawThisEnemyToNull(enemy[i]);
                 COORD a = { 1, 1 };
@@ -540,7 +540,7 @@ void Game::judgeEnemy()
             }
 }
 
-//Éä»÷ 
+//射击 
 void Game::Shoot()
 {
     for (int i = 0; i < 10; i++)
@@ -552,7 +552,7 @@ void Game::Shoot()
         }
 }
 
-//´òÓ¡µÃ·Ö £¬µÃ·ÖµÈ¼¶»®·Ö 
+//打印得分 ，得分等级划分 
 void Game::printScore()
 {
     if (score == 10 && flag_rank == 0)
@@ -581,17 +581,17 @@ void Game::printScore()
         if (x == 5)
             title = "junior pilot";
         else if (x == 4)
-            title = "ÖÐ¼¶·ÉÐÐÔ±";
+            title = "中级飞行员";
         else if (x == 3)
-            title = "¸ß¼¶·ÉÐÐÔ±";
+            title = "高级飞行员";
         else if (x == 2)
-            title = "ÍõÅÆ·ÉÐÐÔ±";
+            title = "王牌飞行员";
         cout << title;
     }
     rankf = rank;
 }
 
-//ÓÎÏ·ÔËÐÐ 
+//游戏运行 
 void Game::Playing()
 {
     //HANDLE MFUN;
@@ -628,7 +628,7 @@ void Game::Playing()
             }
 
         }
-        /* ´¦Àí×Óµ¯ */
+        /* 处理子弹 */
         if (0 == flag_bullet)
         {
             bulletMove();
@@ -640,7 +640,7 @@ void Game::Playing()
         if (5 == flag_bullet)
             flag_bullet = 0;
 
-        /* ´¦ÀíµÐÈË */
+        /* 处理敌人 */
         if (0 == flag_enemy)
         {
             drawEnemyToNull();
@@ -651,23 +651,23 @@ void Game::Playing()
         flag_enemy++;
         if (flag_enemy >= rank)
             flag_enemy = 0;
-        /*·ÖÊýÎª0£¬ÓÎÏ·½áÊø*/ 
+        /*分数为0，游戏结束*/ 
         if (score < 0)
             {
                 SetPos(62, 1);
-                cout << "·ÖÊý²»¹»";
+                cout << "分数不够";
                 Sleep(1000);
                 score = 0;
                 GameOver();
                 break;
             }
 
-        /* Êä³öµÃ·Ö */
+        /* 输出得分 */
         printScore();
     }
 }
 
-//ÓÎÏ·½áÊø 
+//游戏结束 
 void Game::GameOver()
 {
     system("cls");
@@ -685,11 +685,11 @@ void Game::GameOver()
     system("cls");
     drawFrame(p1, p2, '=', '|');
     //SetPos(31, 11);
-    //cout << "»÷ÂäµÐ»ú£º" << score / 5 << " ¼Ü";
+    //cout << "击落敌机：" << score / 5 << " 架";
     SetPos(31, 11);
-    cout << "µÃ¡¡¡¡·Ö£º" << score;
+    cout << "得　　分：" << score;
     SetPos(31, 12);
-    cout << "»ñµÃ³ÆºÅ£º" << title;
+    cout << "获得称号：" << title;
     SetPos(30, 16);
     Sleep(1000);
     cout << "continue? yes(y)|no(n)";
@@ -714,9 +714,9 @@ as:
 /*================== the main function ==================*/
 int main()
 {
-    //ÓÎÏ·×¼±¸
-    srand((int)time(0));    //Ëæ»úÖÖ×Ó
-    HideCursor();   //Òþ²Ø¹â±ê
+    //游戏准备
+    srand((int)time(0));    //随机种子
+    HideCursor();   //隐藏光标
 
     Game game;
     int a = drawMenu();
