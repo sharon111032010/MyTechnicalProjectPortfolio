@@ -1,0 +1,7 @@
+5
+5
+X X X X X
+X B 0 X X
+X 0 0 0 X
+X 0 X E X
+X X X X X

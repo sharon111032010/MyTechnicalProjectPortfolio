@@ -1,0 +1,171 @@
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background-color: #ffffff;
+  color: #333;
+}
+
+.container {
+  width: 1024px;
+  height: 900px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  height: 60px;
+  background-color: #d0ebff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.logo {
+  font-size: 20px;
+  color: #003366;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  height: 840px;
+}
+
+/* 聊天區 */
+.chat-section {
+  width: 70%;
+  padding: 20px;
+  background-color: #f4faff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #ddd;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.message {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  max-width: 80%;
+}
+
+.message.user {
+  background-color: #d0ebff;
+  align-self: flex-end;
+}
+
+.message.bot {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  align-self: flex-start;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+
+.chat-input button {
+  padding: 10px 16px;
+  background-color: #5ca0d3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 資訊區 */
+.info-section {
+  width: 30%;
+  background-color: #f8f9fa;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.info-section h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.user-info {
+  text-align: center;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+.username {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.userid {
+  font-size: 14px;
+  color: #666;
+}
+
+.logout-btn {
+  margin-top: 12px;
+  padding: 6px 20px;
+  background-color: #ff6666;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.history ul {
+  list-style: none;
+  padding-left: 0;
+  font-size: 14px;
+  color: #444;
+}
+
+.history li {
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #ccc;
+  padding-bottom: 4px;
+}
+
+.quick-ask button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background-color: #eeeeee;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+    
+.quick-ask button:hover {
+  background-color: #ddeeff;
+}
+
+.version {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  margin-top: auto;
+}

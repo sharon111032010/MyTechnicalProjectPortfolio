@@ -1,0 +1,9 @@
+<div *ngFor="let imageUrl of imageUrls ;let i=index" [ngStyle]="{ width:i%2==0?'100px':'200px'}"
+    (click)="i%2==1?null:touched()">
+    <img [src]="imageUrl" alt="Pikachu" [ngStyle]="{ width:i%2==0?'100px':'200px'}">
+    <p [ngStyle]="{color:genders[i]=='母'?'red':'blue'}">{{(i+1)+"."+genders[i]}}</p>
+    <button (click)="add1()">出招1</button>
+    <button (click)="skilling()">出招2</button>
+    <button>出招3</button>
+    <button>出招4</button>
+</div>

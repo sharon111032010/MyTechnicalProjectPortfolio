@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css3 動畫_旋轉</title>
+    <style>
+        .run{
+            animation: catRUN 1s ;
+            animation-delay: 1s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+            /* 動畫播放速度 值:0慢, 1快*/
+            animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+            animation-timing-function: ease;
+
+        }
+        @keyframes catRUN {
+            0%{
+                /* 旋轉，deg=>度  值:0~360deg;*/
+                transform: rotate(0);
+            }
+            100%{
+                /* 旋轉，deg=>度 */
+                transform: rotate(180deg);
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <img src="img/images.jpg" alt="cat" class="run">
+</body>
+</html>

@@ -1,0 +1,46 @@
+table :
+server
+user 
+character
+class
+skills
+items
+maps
+NPC
+quests
+monsters
+Logs
+systems
+
+Character :
+    id  !
+    name nvarchar(246)
+    sex bit 0:female ,1:male
+    classId !    defaule:0
+    HP  int 
+    MP  int
+    str int 
+    avg int
+    int int 
+    def int 
+    luk int 
+    c   int 
+Class :
+    id !
+    className   Navrchar(256) 
+    Description Nvarchar(Max)
+    costHP  int 
+    costMP  int 
+    strProp int 
+    avgProp int 
+    Level   int 
+    Power   int 
+
+    int Prop int 
+
+
+Server
+
+User 
+
+

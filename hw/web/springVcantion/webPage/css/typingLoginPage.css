@@ -1,0 +1,39 @@
+*{
+    margin: 0px;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+body{
+    background-color: aqua;
+    display: flex;
+}
+.left{
+    background-color: antiquewhite;
+    height: 100vh;
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.leftUp{
+    /*
+    height: inherit; 滿版
+    */
+    height: 40%;
+    display: flex;
+    justify-content: space-between;
+}
+.leftUp div{
+    display: flex;
+
+
+}
+.leftDown{
+    height: 60%;
+
+}
+.right{
+    background-color: beige;
+    width: 75%;
+}

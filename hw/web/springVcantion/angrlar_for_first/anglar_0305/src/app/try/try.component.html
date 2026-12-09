@@ -1,0 +1,22 @@
+<h1>{{toDate}}</h1>
+<h1>{{toDate|date:'YYYY-MM-dd'}}</h1>
+<hr>
+<h1>{{pi}}</h1>
+<h1>{{pi|number:'1.0-3'}}</h1>
+<hr>
+<h1>{{money}}</h1>
+<h1>{{money|currency}}</h1>
+<hr>
+<h1>{{object}}</h1>
+<h1>{{object|json|uppercase}}</h1>
+uppercase-> 大寫
+<h1>{{userGender==='w'?"女":"男"}}</h1>
+or
+<h1 *ngIf="userGender==='w'">女</h1>
+<h1 *ngIf="userGender==='m'">男</h1>
+or 
+<h1>{{userGender|gender}}</h1>
+<h1>{{usermonth|month}}</h1>
+pipe -> 代碼檔轉換 ex 4季   1->春 2->夏 3->秋 4->冬 
+<br>
+後端 較方便

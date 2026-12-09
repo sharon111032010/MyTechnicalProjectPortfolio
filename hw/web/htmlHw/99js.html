@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>99乘法表js</title>
+</head>
+    <style>
+        table{
+            border-collapse: collapse;
+        }
+        #sharon{
+            font-size: 14px;
+            font-weight: bold;
+            color: #FFF;
+            background: #000;
+            
+        }
+    </style>
+    
+<body>
+    <center>
+        <a href='index.html'>回首頁</a>
+    </center>
+    <center>
+    <div id="test"></div>
+    </center>
+</body>
+    <script>
+        //test=document.body
+        test=document.getElementById("test")
+        
+        var data_test="<table><tr background;#000>九九乘法表</tr><tbody>";
+    for (var i=0;i<3;i++){
+      data_test+="<tr>";
+      for (var j=0;j<3;j++){
+        data_test+="<td>";
+        for (var k=1;k<=9;k++){
+          data_test+=(((j+1)+(i*3))+'*'+(k)+"="+((((j+1)+(i*3))*k)))+"<br>";
+        }
+        data_test+="</td>";
+      }
+      data_test+="</tr>"
+    }
+
+    data_test+="</tbody></table>"
+    test.innerHTML=data_test
+    </script>
+    <style>
+        table{
+            border-collapse: collapse;
+        }
+        #sharon{
+            font-size: 14px;
+            font-weight: bold;
+            color: #FFF;
+            background: #000;
+            
+        }
+    </style>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css 縮放動畫</title>
+</head>
+    <style>
+        .run{
+            animation: cuteRUN .5s;
+            animation-delay: 1s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+        @keyframes cuteRUN {
+            0%{
+                /* 等比例縮放 */
+                transform: scale(1);
+                /* 透明度 */
+                opacity: 0;
+            }
+            100%{
+                transform: scale(3);
+                opacity: 1;
+            }
+        }
+    </style>
+<body>
+    <img src="img/images.jpg" alt="cat" class="run">
+    
+</body>
+</html>

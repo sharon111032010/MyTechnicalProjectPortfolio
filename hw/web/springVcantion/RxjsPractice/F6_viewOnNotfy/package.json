@@ -1,0 +1,13 @@
+{
+  "name": "f7_viewonnotfy",
+  "version": "1.0.0",
+  "description": "使用 JS 實作影片上架通知功能",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "sharon",
+  "license": "ISC",
+  "dependencies": {
+    "rxjs": "^7.8.2"
+  }
+}

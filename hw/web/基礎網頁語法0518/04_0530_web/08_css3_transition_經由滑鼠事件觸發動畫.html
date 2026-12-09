@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08_css3經由滑鼠事件觸發動畫</title>
+    <style>
+        .btn{
+            width: 72px;
+            height: 72px;
+            box-sizing: border-box;
+            background-color: #68a3e6;
+            color: #ffffff;
+            display:flex;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-size: 24px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 100%;
+            opacity: 1;
+        }
+        .btn:hover{
+            background-color: #ffce8f;
+            color: #6fa3df;
+            /* 旋轉變化  transform 不可分開寫 功能 控半形區隔*/
+            transform: rotate(360deg);
+            /* 縮放和旋轉的變化  transform 不可分開寫 功能 控半形區隔
+            translate(x軸值,y軸值)移動=>負上正下 (可用px or % */
+            transform: scale(1.2) rotate(360deg) translate(-10px,1px) ;
+
+            /* 動畫 but 要有觸發 .5=>延遲播放 */
+            transition: all 1s .5s;
+
+            /* 透明度 */
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <a href="#" class="btn">top</a> 
+</body>
+</html>

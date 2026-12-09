@@ -1,0 +1,10 @@
+{
+  "name": "f7_viewonnotifyrxjs",
+  "version": "1.0.0",
+  "description": "使用 RxJS 實作影片上架通知功能",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "sharon",
+  "license": "ISC"
+}

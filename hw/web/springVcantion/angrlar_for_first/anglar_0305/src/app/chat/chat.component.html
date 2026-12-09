@@ -1,0 +1,96 @@
+<div class="chat-app">
+  <!-- 側邊欄 -->
+  <div class="sidebar" [ngClass]="{'sidebar-open': sidebarOpen, 'sidebar-closed': !sidebarOpen}">
+    <div class="sidebar-header">
+      <h3>聊天室</h3>
+      <button class="toggle-btn" (click)="toggleSidebar()">
+        <span>{{ sidebarOpen ? '◀' : '▶' }}</span>
+      </button>
+    </div>
+    
+    <!-- 新增聊天室區域 -->
+    <div class="add-chatroom">
+      <input 
+        type="text" 
+        [(ngModel)]="newChatRoomName" 
+        placeholder="新增聊天室名稱..."
+        class="new-room-input"
+        (keydown.enter)="addNewChatRoom()"
+      >
+      <button class="add-room-btn" (click)="addNewChatRoom()" [disabled]="!newChatRoomName.trim()">
+        <span>+</span>
+      </button>
+    </div>
+    
+    <div class="chat-rooms">
+      <div 
+        *ngFor="let room of chatRooms" 
+        class="chat-room-item"
+        [ngClass]="{'active': room.id === currentChatRoom.id}"
+        (click)="switchChatRoom(room)"
+      >
+        <div class="room-info">
+          <div class="room-name">{{ room.name }}</div>
+          <div class="room-last-message" *ngIf="room.lastMessage">
+            {{ room.lastMessage.length > 30 ? (room.lastMessage | slice:0:30) + '...' : room.lastMessage }}
+          </div>
+        </div>
+        <div class="room-meta">
+          <div class="room-time" *ngIf="room.lastMessageTime">
+            {{ room.lastMessageTime | date:'HH:mm' }}
+          </div>
+          <div class="unread-badge" *ngIf="room.unreadCount > 0">
+            {{ room.unreadCount }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主聊天區域 -->
+  <div class="main-chat" [ngClass]="{'sidebar-open': sidebarOpen, 'sidebar-closed': !sidebarOpen}">
+    <div class="chat-header">
+      <!-- 當側邊欄收合時顯示展開按鈕 -->
+      <button class="sidebar-toggle-mobile" *ngIf="!sidebarOpen" (click)="toggleSidebar()">
+        <span>☰</span>
+      </button>
+      <h2>{{ currentChatRoom.name }}</h2>
+      <div class="online-indicator">
+        <span class="status-dot"></span>
+        線上
+      </div>
+    </div>
+
+    <div class="chat-messages" #messagesContainer>
+      <div 
+        *ngFor="let message of messages" 
+        class="message"
+        [ngClass]="{'user-message': message.sender === 'user', 'bot-message': message.sender === 'bot'}"
+      >
+        <div class="message-content">
+          <div class="message-text">{{ message.text }}</div>
+          <div class="message-time">{{ message.timestamp | date:'HH:mm' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <div class="input-container">
+        <textarea 
+          [(ngModel)]="newMessage"
+          (keydown)="onKeyPress($event)"
+          placeholder="輸入訊息..."
+          class="message-input"
+          rows="1"
+        ></textarea>
+        <button 
+          (click)="sendMessage()" 
+          [disabled]="!newMessage.trim()"
+          class="send-button"
+        >
+          <span>📤</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

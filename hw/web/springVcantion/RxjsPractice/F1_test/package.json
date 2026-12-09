@@ -1,0 +1,21 @@
+{
+  "name": "rxjspractice",
+  "version": "1.0.0",
+  "description": "練習 RxJS 的小專案",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "rxjs",
+    "stream",
+    "observable"
+  ],
+  "author": "sharon",
+  "license": "ISC",
+  "dependencies": {
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

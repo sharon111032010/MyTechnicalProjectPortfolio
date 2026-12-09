@@ -1,0 +1,9 @@
+幫我在 interceptor-learn-api 透過 express 建置簡單的 API，讓我的 interceptor-learn-client 能夠練習 interceptor 用法。
+
+API 清單:
+1.登入取 TOKEN (帳號 admin、密碼 123)，回傳一組 API Key (長度10隨機字串)
+2.取得使用者清單 (需驗證 Header 是否有傳 API Key)
+3.權限驗證失敗 API，狀態碼固定回傳 401
+4.Server error API，狀態碼固定回傳 500
+
+備註: 所有 API 都用最簡單的寫法即可

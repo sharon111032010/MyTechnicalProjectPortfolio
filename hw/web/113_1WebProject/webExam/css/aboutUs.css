@@ -1,0 +1,168 @@
+/* 通用設定，重置 margin 和 padding，設定 box-sizing 為 border-box，讓邊框和內距包含在元素總寬度中 */
+* {
+    margin: 0px; /* 去除所有元素的外距 */
+    padding: 0; /* 去除所有元素的內距 */
+    box-sizing: border-box; /* 包括內距和邊框在寬度計算內 */
+    text-decoration: none; /* 移除所有文字裝飾（如超連結的底線） */
+    font-family: sans-serif; /* 設定所有文字使用無襯線字體 */
+    font-weight: 500; /* 預設字體的粗細為 500 */
+    /* font-family: sans-serif ; */ /* 預備用字體，作為備選樣式 */
+}
+
+/* 頁面第一部分的樣式 */
+.first {
+    display: flex; /* 使用 flex 排版，使內部元素排列為一行 */
+    height: 11vh; /* 設定區塊高度為螢幕高度的 11% */
+    justify-content: space-between; /* 左右元素分散排列 */
+    margin-top: 5px; /* 與頁面頂部間距 */
+    margin-bottom: 20px; /* 與下方區塊間距 */
+    background-color: #faf6e3; /* 背景顏色設定 */
+}
+
+/* 第一部分左側內容 */
+.first_left {
+    display: flex; /* 使用 flex 排版，內部元素水平排列 */
+    height: 100%; /* 高度填滿父元素 */
+    width: 60%; /* 左側區域佔寬度的 60% */
+    justify-content: space-between; /* 左右元素分散排列 */
+    text-align: center; /* 文字置中（左右方向） */
+}
+
+/* 第一部分右側內容 */
+.first_right {
+    display: flex; /* 使用 flex 排版 */
+    width: 15%; /* 區域寬度為父容器的 15% */
+    height: 100%; /* 高度填滿父元素 */
+    text-align: center; /* 文字置中（左右方向） */
+    margin-right: 40px; /* 與右邊邊界留空 */
+}
+
+/* 滑鼠懸停在 .line 元素上的樣式 */
+.line:hover {
+    background-color: #b59f78; /* 背景顏色變為米黃色 */
+    color: #2a3663; /* 字體顏色變為深藍色 */
+    transition: all 0.5s; /* 加入過渡效果，持續 0.5 秒 */
+    transform: scale(1.1); /* 元素放大 10% */
+    font-size: larger; /* 文字尺寸變大 */
+    font-weight: 1000; /* 字體變粗 */
+}
+
+/* .line 元素的基本樣式 */
+.line {
+    color: #2a3663; /* 字體顏色為深藍色 */
+    align-content: center; /* 上下置中 */
+    text-align: center; /* 文字左右置中 */
+    height: auto; /* 高度自適應 */
+    width: 22%; /* 寬度為父容器的 22% */
+    font-weight: 550; /* 字體中等粗細 */
+}
+
+/* Logo 區域的樣式 */
+.logo {
+    align-content: center; /* 上下置中 */
+    justify-content: center; /* 水平置中 */
+    margin-left: 60px; /* 與左側邊界距離 */
+    margin-right: 20px; /* 與右側邊界距離 */
+}
+
+/* 滑鼠懸停在 Logo 上的效果 */
+.logo:hover {
+    transform: scale(1.25); /* Logo 放大 25% */
+}
+
+/* 登入與註冊按鈕的樣式 */
+.login, .signup {
+    width: 50%; /* 各自寬度為父容器的一半 */
+}
+
+/* 第二部分的樣式 */
+.second {
+    padding: 20px; /* 內距設定 */
+    text-align: center; /* 內容文字置中 */
+    background-color: #fefefe; /* 背景顏色為白色 */
+    margin: 20px auto; /* 上下邊距 20px，左右置中 */
+    border: 1px solid #ddd; /* 灰色的邊框 */
+    border-radius: 5px; /* 邊框圓角設定 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 陰影效果 */
+    width: 80%; /* 區塊寬度為父容器的 80% */
+}
+
+/* 第二部分文字樣式 */
+.second p {
+    font-size: 24px; /* 字體大小 */
+    font-weight: bold; /* 字體加粗 */
+    color: #34495e; /* 字體顏色為深藍灰色 */
+}
+
+/* 第三部分主要內容的樣式 */
+.main {
+    display: flex; /* 使用 flex 排版 */
+    justify-content: space-between; /* 左右分散排列 */
+    align-items: flex-start; /* 元素頂端對齊 */
+    padding: 20px; /* 內距設定 */
+    margin: 20px auto; /* 上下邊距 20px，左右置中 */
+    width: 80%; /* 寬度為父容器的 80% */
+    background-color: #fff; /* 背景顏色為白色 */
+    border: 1px solid #ddd; /* 灰色邊框 */
+    border-radius: 5px; /* 邊框圓角設定 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 陰影效果 */
+}
+
+/* 左側主要內容的樣式 */
+.main_left {
+    flex: 1; /* 占用剩餘空間 */
+    padding: 20px; /* 內距設定 */
+}
+
+/* 左側主標題的樣式 */
+.main_left h2 {
+    font-size: 22px; /* 字體大小 */
+    color: #2c3e50; /* 字體顏色 */
+    margin-bottom: 10px; /* 與下方內容的距離 */
+}
+
+/* 左側段落文字的樣式 */
+.main_left p {
+    font-size: 16px; /* 字體大小 */
+    color: #7f8c8d; /* 字體顏色 */
+    line-height: 1.6; /* 行距設定 */
+    margin-bottom: 10px; /* 與下方內容的距離 */
+}
+
+/* 右側主要內容的樣式 */
+.main_right {
+    flex: 1; /* 占用剩餘空間 */
+    padding: 20px; /* 內距設定 */
+    display: flex; /* 使用 flex 排版 */
+    flex-direction: column; /* 垂直排列子元素 */
+    align-items: center; /* 子元素水平置中 */
+    margin-top: 180px; /* 與上方內容的距離 */
+    text-align: center; /* 文字置中 */
+}
+
+/* 右側標題的樣式 */
+.main_right h3 {
+    font-size: 20px; /* 字體大小 */
+    color: #2c3e50; /* 字體顏色 */
+    margin-bottom: 20px; /* 與下方內容的距離 */
+}
+
+/* 員工容器的樣式 */
+.staff-container {
+    position: relative; /* 相對定位 */
+}
+
+/* 員工圖片的樣式 */
+.responsive-img {
+    max-width: 100%; 
+    height: auto; /* 高度自動調整 */
+    border-radius: 5px; /* 邊角圓滑處理 */
+    margin-bottom: 10px; /* 與下方內容的距離 */
+}
+
+/* 員工名稱的樣式 */
+.staff-name {
+    font-size: 18px; /* 字體大小 */
+    color: #7f8c8d; /* 字體顏色 */
+    font-weight: bold; /* 字體加粗 */
+}

@@ -1,0 +1,64 @@
+*{ /*通用選取器*/
+    font-family: sans-serif;
+    text-decoration: none;
+    box-sizing: border-box; /*計算容器的寬度高度，包含「邊框＋內距＋內容」計算*/
+    margin: 0;
+}
+
+header{
+    text-align: center;
+    background-color: #fff;
+}
+.wrap{
+    font-size: 30px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.login{
+    display: flex;
+    font-size: 30px;
+    align-items: center;
+    justify-content: center;
+    background-color: #efefef;
+}
+.content{
+    border-radius:5px;
+    width: 400px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-shadow:5px 5px 15px #8a8991;
+    background-color: rgb(255, 255, 255);
+    margin: 30px 0px;
+}
+
+.textLogin{
+    margin: 20px 215px 0px 0px;
+    display: block;
+    text-align: center;
+}
+
+.content input {
+    border-radius:5px;
+    background: none;
+    outline: none;
+    border: 2px  solid #c2c2c2;
+    display: block;
+    margin: 10px auto;
+    width: 300px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.loginBtn{
+    background-color: rgb(227, 134, 21);
+    margin: 20px 0px 50px 215px;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 15px;
+    padding: 10px 20px;
+}
+.a{
+    display: flex;
+}

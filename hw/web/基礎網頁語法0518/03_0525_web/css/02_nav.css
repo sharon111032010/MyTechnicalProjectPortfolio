@@ -1,0 +1,71 @@
+*{  
+    /* 通用選取器 */
+    font-family: sans-serif;
+    /* 裝飾線關閉 */
+    text-decoration: none;
+    /* 在這裡是所有的 */
+    /* margin: 0px;
+    padding: 0px;
+    font-size: 16px; */
+    /* 預設值得值 為 內容 不含邊框和內距外距  */
+    /* box-sizing: content-box; */
+    /* 計算方法以 邊框+內距+內容 計算  計算容器的寬度  */
+    box-sizing: border-box; 
+}
+
+/* 在這裡只有body而已 */
+body{   
+    margin: 0px;
+}
+/* 導覽列 */
+nav{
+    /* 依照上一層標籤( = body) 做100%顯示 if body is 100px , nav = 100px  */
+    /* 因 13 行 border-box 所以 下方的寬高有加上寬高 */
+    width:100%;
+    height: 80px;
+    border-top: 6px solid #75c973;
+}
+
+/* 島覽列內的內容容器 */
+.wrap{
+    /* 依照上一層標籤( = nav) 做80%顯示 if nam is 100px , nav = 80px  */
+    width: 80%;
+    height: 80px;
+    margin: 0 auto ;
+    display: flex;
+    /* 水平分散對其 */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.linkbar {
+    display: flex;
+}
+
+/* 後代選取器 */
+.linkbar a {
+    display: flex;
+    width:  100px;
+    height: 80px;
+    justify-content: center;
+    align-items: center;
+    color: rgb(157, 98, 168);
+    font-weight: 600;
+}
+/* 搗爛列文字滑鼠 改變顏色及背景 */
+.linkbar a:hover{
+    background-color: rgb(151, 197, 250);
+    color: rgb(98, 192, 250);
+}
+
+/* 背景響應式 */
+.imgRWD{ 
+    /* 網頁通常1920像素 可用下方 為正式用法 */
+    max-width: 100%;
+    height: auto;
+}
+/* 背景響應式 */
+.imgRWD_2{ 
+    width: 100%;
+    height: auto;
+}

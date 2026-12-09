@@ -183,5 +183,15 @@
     "category": "動畫剪輯",
     "type": ["影片剪輯"],
     "link": "project-detail.html?id=20"
+  },
+  {
+    "id": 21,
+    "img": null,
+    "icon": "📚",
+    "title": "五專作業總覽",
+    "desc": "五專五年（2021–2026）的課堂作業、練習與考試，依科目整理：C / C++、Java、Python、網頁設計、數位邏輯 Verilog、資料庫、Linux。每份作業都能直接在網頁上看程式碼。",
+    "category": "課堂作業",
+    "type": ["C專案", "Python專案", "Java專案", "Web開發", "Angular練習"],
+    "link": "homework.html"
   }
 ]

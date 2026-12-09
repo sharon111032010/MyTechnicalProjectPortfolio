@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>postion 定位</title>
+    <style>
+        *{
+            font-family: sans-serif;
+            box-sizing: border-box;
+            text-decoration: none;
+        }
+        .top{
+            display: flex;
+            width: 60px;
+            height: 60px;
+            background-color: #ffc088;
+            border-radius: 100%;
+            color: #fff;
+            border: 2px solid #fff;
+            justify-content: center;
+            align-items: center;
+            /* 定位 決對定位 absolut 相對定位relative 固定定位fixed*/
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+        }
+        .top:hover{
+            background-color: #e7f4ff;
+            transform: rotate(369deg);
+            transition: all 0.5s;
+            color: #f4b19e;
+        }
+        p{
+            font-family: sans-serif;
+            font-size: 24px;
+        }
+
+    </style>
+</head>
+<body>
+    <p>大型按鈕 =>72px*72px 中型=60px*60px 小型=48px</p>
+
+    <a href="" class="top">TOP</a>
+    
+</body>
+</html>

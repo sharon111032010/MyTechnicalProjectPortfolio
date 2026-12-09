@@ -1,0 +1,15 @@
+a:link{
+    color: #dc4848;
+}
+a:visited{
+    color: #0088ff;
+}
+a:hover{
+    color:#1eff00;
+}
+a:active{
+    color :#ffff00;
+}
+a{
+    color :#ff0000;
+}

@@ -1,0 +1,163 @@
+*{
+    margin: 0px;
+    text-decoration: none;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+body{
+    display: flex;
+    height:100vh;
+}
+.left{
+    background-color:rgb(32, 38, 61);
+    color: #bdbdbd;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    line-height: 2;
+    font-weight: 200;
+    width: 25%;
+}
+.singleton{
+    width: 80%;
+}
+.wrap{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+    margin-top: 50px;
+    font-size: 15px;
+} 
+.wrap a {
+    line-height: 2;
+    color: #fff;
+}
+.leftDicon{
+    width: 80%;
+}
+.leftDicon img{
+    padding: 5px;
+    width: 30px;
+    height: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+}
+
+.center{
+    color: #626262;
+    background-color: #e9e8e8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    text-align: center;
+    width: 25%;
+    align-items: center;
+    line-height: 1.5;
+    
+}
+.center div{
+    height: 30%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    width: 81%;
+}
+.center div img{
+    height: 12vh;
+    width: 12vh;
+    border-radius: 100px;
+    border: 1px solid #c9c8c8;
+    padding: 15px;
+    margin: 10px;
+}
+.right{
+    background-color: rgb(253, 254, 255);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 50%;
+}
+.DrightUp{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 25%;
+}
+.DrightUp div h1{
+    font-size: 40px;
+    margin: 10px;
+    font-weight: 600;
+}
+.DrightUp div p {
+    color: #c9c8c8;
+    margin: 10px;
+    font-size: 12px;
+
+}
+.DrightUp a {
+    position: absolute;
+    right: 5%;
+    top: -7%;
+    color: #626262;
+    border:1px solid #b9b9b9;
+    padding: 10px 25px ;
+    border-radius: 20px;
+    font-size: 12px;
+    
+}
+.rightDicon img{
+    width: 40px;
+    height: 40px;
+    background-color: rgb(248, 248, 255);
+    margin: 5px;
+    border-radius: 200px;
+}
+.DrightDown{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    flex-direction: column;
+    height: 50%;
+}
+.DrightDown p {
+    color: #c9c8c8;
+    margin-top: 20px;
+    font-size: 12px;
+    margin: 20px 0px 10px 0px;
+}
+.DrightDown input{
+    text-align: center;
+    padding: 15px;
+    width: 50%;
+    border-radius: 20px;
+    box-shadow: 3px 3px 5px #b9b9b9;
+    border: 0px ;
+}
+.DrightDown a{
+    color: #fff;
+    padding: 15px;
+    width: 50%;
+    border-radius: 20px;
+    text-align: center;
+    background-color: rgb(154, 169, 156);
+    margin: 20px 0px 10px 0px;
+}
+.DrightDown div a{
+    color: #c9c8c8;
+    background-color: #fff;
+    font-size: 10px;
+    padding: 0px;
+    width: auto;
+    margin: 10px 0px;
+    border-bottom: 1px solid #c9c8c8;
+}
+.DrightDown div {
+    display: flex;
+    width: 50%;
+    justify-content: space-between;
+}

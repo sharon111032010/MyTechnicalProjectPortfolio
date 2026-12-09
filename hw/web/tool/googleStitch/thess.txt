@@ -1,0 +1,13 @@
+## Stitch Instructions
+
+Get the images and code for the following Stitch project's screens:
+
+## Project
+
+ID: 10752783022919269191
+
+## Screens:
+1. Dashboard Overview
+    ID: c3ac86f0a3b04b6f9b6e99d5de2b1eda
+
+Use a utility like `curl -L` to download the hosted URLs.

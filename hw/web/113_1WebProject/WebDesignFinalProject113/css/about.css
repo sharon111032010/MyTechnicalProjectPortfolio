@@ -1,0 +1,116 @@
+/* 全局樣式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+
+/* 主背景：層次漸變 */
+body {
+    /* background: linear-gradient(to bottom, rgb(87, 143, 102), rgb(117, 153, 117)); */
+    background: linear-gradient(to bottom,  #B6CBBD,#778da9);
+    color: #2c3e50; /* 確保文字對比清晰 */
+}
+
+
+/* 第二部分樣式 */
+.second {
+    padding: 20px;
+    text-align: center;
+    background-color: #415a77;    /*增加層次感的背景色 */
+    color: #fff; /* 白色文字 */
+    margin: 20px auto;
+    border: 1px solid #355f3b; /* 深綠色邊框 */
+    border-radius: 10px; /* 柔化邊緣 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 增加陰影 */
+    width: 80%;
+}
+
+/* 第二部分文字樣式 */
+.second p {
+    font-size: 24px; /* 字體大小 */
+    font-weight: bold; /* 字體加粗 */
+}
+
+/* 第三部分樣式 */
+.main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    background: linear-gradient(to bottom,  #33699c,#1b263b); /* 深淺漸變 */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 增加陰影 */
+    color: #fff; /* 保持文字清晰 */
+}
+
+/* 左側內容樣式 */
+.main_left {
+    flex: 1;
+    padding: 20px;
+}
+
+/* 左側主標題的樣式 */
+.main_left h2 {
+    font-size: 22px; /* 字體大小 */
+    color: #eee; /* 字體顏色 */
+    margin-bottom: 10px; /* 與下方內容的距離 */
+}
+
+.main_left h3 {
+    font-size: 20px;
+    color: #ccc;
+    margin-top: 20px;
+}
+
+.main_left p {
+    font-size: 16px;
+    line-height: 1.8; /* 調整行距 */
+    margin-bottom: 10px;
+}
+
+/* 列表樣式 */
+.main_left li {
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+/* 右側內容樣式 */
+.main_right {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* 右側標題的樣式 */
+.main_right h3 {
+    font-size: 20px; /* 字體大小 */
+    margin-bottom: 20px; /* 與下方內容的距離 */
+}
+
+/* 工作人員樣式 */
+.staff-container {
+    position: relative;
+    width: 80%;
+    text-align: center;
+}
+
+/* 員工圖片的樣式 */
+.responsive-img {
+    max-width: 100%; 
+    height: auto; /* 高度自動調整 */
+    margin-bottom: 10px; /* 與下方內容的距離 */
+}
+
+/* 員工名稱的樣式 */
+.staff-name {
+    font-size: 18px; /* 字體大小 */
+    font-weight: bold; /* 字體加粗 */
+}

@@ -1,0 +1,21 @@
+<p>{{name}}</p>
+<!-- <img  [src]="imageUrls" alt="Pikachu" width="200px"> -->
+<input type="text" [(ngModel)]="name">
+<!-- 出招紀錄 -->
+<div>
+    <ol>
+        <li>皮卡丘出招了</li>
+        <li>皮卡丘出招了</li>
+        <li>皮卡丘出招了</li>
+    </ol>
+</div>
+<button (click)="more()">影分身之術</button>
+<button (click)="hide()">隱身術</button>
+    <!-- <app-hw1-pikachu [imageUrls]="imageUrls" [genders]="genders" [count]="count" [arr]="arr" (onSkilling)=""></app-hw1-pikachu> -->
+<!-- <div *ngFor="let imageUrl of imageUrls ;let i=index" [ngStyle]="{ width:i%2==0?'100px':'200px'}"
+    (click)="i%2==1?null:touched()"> -->
+    <!-- <img [src]="imageUrl" alt="Pikachu" [ngStyle]="{ width:i%2==0?'100px':'200px'}"> -->
+    <!-- <p [ngStyle]="{color:genders[i]=='母'?'red':'blue'}">{{(i+1)+"."+genders[i]}}</p> -->
+<!-- </div> -->
+
+<!-- <img  *ngFor="let imageUrl of imageUrls" [src]="imageUrls" alt="Pikachu" style=" width:200px;"> -->

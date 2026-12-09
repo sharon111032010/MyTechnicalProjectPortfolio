@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>檢視作業 - 陳雪葶作品集</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%91%A9%E2%80%8D%F0%9F%92%BB</text></svg>">
+    <link rel="stylesheet" href="./css/homework.css">
+    <link rel="stylesheet" href="./loadingPort/css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+
+    <main class="container hw-main">
+        <div class="crumbs" id="crumbs"></div>
+        <div class="viewer-head">
+            <h1 id="title"></h1>
+            <div class="btns" id="btns"></div>
+        </div>
+        <div class="code-box" id="box"><div class="message">載入中…</div></div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/verilog.min.js"></script>
+    <script src="./js/hw-common.js"></script>
+    <script>
+    // 共用的導覽列和頁腳（和首頁同一份）
+    function loadFragment(path, id, done) {
+        fetch(path).then(r => r.text()).then(html => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = html;
+            if (done) done();
+        });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        loadFragment('./loadingPort/nav.html', 'nav-placeholder', () => {
+            const a = document.querySelector('.nav-links a[href="homework.html"]');
+            if (a) a.classList.add('active');
+        });
+        loadFragment('./loadingPort/footer.html', 'footer-placeholder');
+    });
+    </script>
+
+    <script>
+    const LANG = {
+        c: 'c', h: 'c', cpp: 'cpp', hpp: 'cpp', cs: 'csharp', java: 'java', kt: 'kotlin',
+        py: 'python', v: 'verilog', sv: 'verilog', ts: 'typescript', js: 'javascript',
+        json: 'json', xml: 'xml', html: 'xml', htm: 'xml', sql: 'sql', sh: 'bash', php: 'php',
+        jsp: 'xml', scss: 'scss', css: 'css', md: 'markdown', txt: 'plaintext', csv: 'plaintext'
+    };
+    const SUBJECT_NAMES = {
+        c: 'C / C++ 程式設計', java: 'Java 程式設計', python: 'Python', web: '網頁設計',
+        verilog: '數位邏輯 Verilog', database: '資料庫', linux: 'Linux', competition: '競賽：智慧藥盒'
+    };
+    const box = document.getElementById('box');
+    const btns = document.getElementById('btns');
+
+    function codeBlock(text, lang) {
+        const pre = document.createElement('pre');
+        const code = document.createElement('code');
+        code.textContent = text;
+        if (lang && window.hljs && hljs.getLanguage(lang)) {
+            code.className = 'language-' + lang;
+            hljs.highlightElement(code);
+        } else {
+            code.className = 'hljs';
+        }
+        pre.appendChild(code);
+        return pre;
+    }
+    function addBtn(text, href, ghost, download) {
+        const a = document.createElement('a');
+        a.className = 'btn' + (ghost ? ' ghost' : '');
+        a.href = href; a.textContent = text;
+        if (download) a.setAttribute('download', '');
+        else a.target = '_blank';
+        btns.appendChild(a);
+    }
+
+    // Jupyter Notebook：把每個 cell 依序顯示
+    function renderNotebook(nb) {
+        box.innerHTML = '';
+        const join = v => Array.isArray(v) ? v.join('') : (v || '');
+        for (const cell of nb.cells || []) {
+            const div = document.createElement('div');
+            div.className = 'nb-cell';
+            if (cell.cell_type === 'markdown') {
+                const md = document.createElement('div');
+                md.className = 'nb-md';
+                md.textContent = join(cell.source);
+                div.appendChild(md);
+            } else {
+                div.appendChild(codeBlock(join(cell.source), 'python'));
+                for (const o of cell.outputs || []) {
+                    const out = document.createElement('div');
+                    out.className = 'nb-out';
+                    const data = o.data || {};
+                    if (data['image/png']) {
+                        const img = document.createElement('img');
+                        img.src = 'data:image/png;base64,' + join(data['image/png']).trim();
+                        out.appendChild(img);
+                    } else {
+                        out.textContent = join(o.text) || join(data['text/plain']) || join(o.traceback);
+                    }
+                    if (out.textContent || out.firstChild) div.appendChild(out);
+                }
+            }
+            box.appendChild(div);
+        }
+    }
+
+    (async () => {
+        const f = new URLSearchParams(location.search).get('f') || '';
+        if (!f.startsWith('hw/') || f.split('/').includes('..')) {
+            box.innerHTML = '<div class="message">找不到這個檔案。<a href="homework.html">回到五專作業</a></div>';
+            return;
+        }
+        const parts = f.split('/');
+        const name = parts[parts.length - 1];
+        const subject = parts[1];
+        const url = encodePath(f);
+        const ext = extOf(name);
+        document.title = name + ' - 五專作業';
+        document.getElementById('title').textContent = name;
+        document.getElementById('crumbs').innerHTML =
+            `<a href="homework.html">五專作業</a> / <a href="homework.html#${encodeURIComponent(subject)}">${escapeHtml(SUBJECT_NAMES[subject] || subject)}</a> / ` +
+            escapeHtml(parts.slice(2, -1).join(' / '));
+
+        const kind = kindOf(ext);
+        if (kind === 'img') {
+            box.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = url; img.alt = name;
+            box.appendChild(img);
+            addBtn('開啟原圖', url, true);
+            return;
+        }
+        if (ext === 'pdf') {
+            box.innerHTML = `<iframe src="${url}" title="${escapeHtml(name)}"></iframe>`;
+            addBtn('開新分頁', url, true);
+            addBtn('下載', url, false, true);
+            return;
+        }
+        if (kind === 'doc') {
+            box.innerHTML = `<div class="message">這是 ${ext.toUpperCase()} 檔，瀏覽器無法直接預覽，請下載後開啟。</div>`;
+            addBtn('下載檔案', url, false, true);
+            return;
+        }
+        if (kind === 'web') addBtn('開啟網頁', url, false);
+        addBtn('原始檔', url, true);
+
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(res.status);
+            const text = await res.text();
+            if (ext === 'ipynb') {
+                try { renderNotebook(JSON.parse(text)); return; } catch (e) { /* 解析失敗就當純文字顯示 */ }
+            }
+            box.innerHTML = '';
+            box.appendChild(codeBlock(text, text.length > 400000 ? 'plaintext' : LANG[ext]));
+        } catch (e) {
+            box.innerHTML = '<div class="message">檔案載入失敗。</div>';
+        }
+    })();
+    </script>
+</body>
+</html>

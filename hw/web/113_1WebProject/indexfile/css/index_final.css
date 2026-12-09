@@ -1,0 +1,256 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: sans-serif;
+    font-weight: 500;
+    /* font-family: sans-serif ; */
+}
+.first {
+    display: flex;
+    height: 12vh;
+    /* justify-content: space-between; */
+    justify-content: space-around;
+    /* column-gap: 10px; */
+    /* align-items: center; */
+    margin-bottom: 25px;
+    /* grid-area: auto; */
+    /* background-color: #72dfdf; */
+    background-color: #faf6e3;
+    
+}
+.first_lieft{
+    display: flex;
+    height: 100%;
+    width: 50%;
+    justify-content: space-between;
+    /* align-items: center; */
+    /* background-color: rgb(40, 30, 147); */
+    /* align-self: center; */
+    text-align: center;
+}
+
+.first_right{
+    display: flex;
+    justify-content: space-between;
+    width: 15%;
+    height: 100%;
+    /* align-items: center; */
+    /* flex-direction :column; */
+    /* background-color: lightcoral; */
+    /* align-self: center; */
+    text-align: center;
+}
+.line:hover {
+    /* background-color: #c4d669; */
+    background-color: #b59f78;
+    color:  #2a3663;
+    transition: all 0.5s;
+    transform: scale(1.1);
+    font-size: larger;
+
+    
+
+}
+.line {
+    /* border: 3px dashed rgb(173, 101, 101); */
+    /* border-radius: 10px; */
+    color: #2a3663;
+    align-content: center;  /* 上下置中 */
+    text-align: center;     /* 左右置中，但不一定位於正中間 */
+    height: auto;
+    width: 22%;
+    /* background-color: #5b2bad; */
+}
+
+.login ,.signup{
+    width: 50%;
+
+}
+/* 
+.logo {
+    background-color: darkcyan;    grid-row: 1/3;
+    grid-row: 1/2;
+    grid-column: 1/6;
+}
+.pageintr {
+    background-color: aquamarine;
+    grid-row: 1/2;
+    grid-column: 6/9;
+    align-items: center;    
+}
+.adopted {
+    background-color:darkgray;
+    grid-row: 1/2;
+    grid-column: 9/11;
+}
+.fundraising {
+    background-color: pink;
+    grid-row: 1/2;
+    grid-column: 11/13;
+}
+.language {
+    background-color: lavender;
+    grid-row: 1/2;
+    grid-column: 15/19;
+}
+
+*/
+
+.second {
+    display: grid;
+    border: 3px solid red;                               
+    grid-template-rows: repeat(17, 17px);/*直被切17px*/
+    grid-template-columns: repeat(20, 1fr);/*橫被切*/
+    /* grid-template-rows: auto; */
+    /* align-items: center; */
+    margin-bottom: 55px;
+}
+.line2 {
+    border: 3px dashed rebeccapurple;
+    height: auto;
+    align-content: center;
+    /* grid-area: auto; */
+}
+.articleTitle {
+    background-color: skyblue;
+    grid-row: 1/5;
+    grid-column: 1/14;
+    /* align-self: center; */
+}
+.articleContent {
+    background-color: darkorange;
+    grid-row: 5/15;
+    /* grid-row: auto; */
+    grid-column: 1/14;
+    text-align: justify;    /*左右對齊*/
+    /* align-content: center; */
+}
+.adoptionFrame1 {
+    background-color: royalblue;
+    grid-row: 15/17;
+    grid-column: 2/7;
+    border-radius: 10px;
+    border: 5px double greenyellow;
+    text-align: center;
+    color: aquamarine;
+    margin-top: 3px;
+}
+.adoptionFrame2 {
+    background-color: royalblue;
+    grid-row: 15/17;
+    grid-column: 8/13;
+    border-radius: 10px;
+    border: 5px double greenyellow;
+    text-align: center;
+    color: gold;    /* 文字顏色 */
+    margin-top: 3px;
+
+}
+.adopterFeedback {
+    background-color: gold;
+    grid-row: 2/11;
+    grid-column: 15/21;
+    text-align: justify;    /* 左右對齊 */
+    /* align-self: center; */
+    margin: 7px;
+    grid-row: minmax(120px, auto);/* 17*7 */
+}
+.adopterPicture {
+    background-color: wheat;
+    grid-row: 11/15;
+    grid-column: 15/17;
+    margin-left: 20px;
+}
+.adopterInfo {
+    background-color: deepskyblue;
+    grid-row: 11/15;
+    grid-column: 17/20;
+    text-align: justify;    /* 左右對齊 */
+    /* align-self: center; */
+    margin-left: 3px;
+}
+
+.third {
+    display: grid;
+    border: 3px solid lightslategrey;                               
+    grid-template-rows: repeat(6, 48px);/*直被切17px*/
+    grid-template-columns: repeat(6, 1fr);/*橫被切*/
+}
+.intrTitle {    /* 請給他們一次機會 */
+    background-color: chartreuse;
+    grid-row: 1/3;
+    grid-column: 1/7;
+    align-self: center;
+    text-align: center;
+}
+.dogPic {
+    background-color: hotpink;
+    grid-row: 3/6;
+    grid-column: 1/2;
+}
+.catPic {
+    background-color: thistle;
+    grid-row: 3/6;
+    grid-column: 2/3;
+}
+.rabbitPic {
+    background-color: rosybrown;
+    grid-row: 3/6;
+    grid-column: 3/4;
+}
+.ratPic {
+    background-color: khaki;
+    grid-row: 3/6;
+    grid-column: 4/5;
+}
+.birdPic {
+    background-color: plum;
+    grid-row: 3/6;
+    grid-column: 5/6;
+}
+.reptilesPic {
+    background-color: indianred;
+    grid-row: 3/6;
+    grid-column: 6/7;
+}
+.dogText {
+    background-color: chocolate;
+    grid-row: 6/7;
+    grid-column: 1/2;
+}
+.catText {
+    background-color: aqua;
+    grid-row: 6/7;
+    grid-column: 2/3;
+}
+.rabbitText {
+    background-color: lavender;
+    grid-row: 6/7;
+    grid-column: 3/4;
+}
+.ratText {
+    background-color: crimson;
+    grid-row: 6/7;
+    grid-column: 4/5;
+}
+.birdText {
+    background-color: yellow;
+    grid-row: 6/7;
+    grid-column: 5/6;
+}
+.reptilesText {
+    background-color: goldenrod;
+    grid-row: 6/7;
+    grid-column: 6/7;
+}
+*[class*="Pic"] {
+    margin: 0px 4px;
+}
+*[class*=Text] {
+    margin: 0px 4px;
+    margin-top: 2px;
+}
+
+/* 挑選pic text 字串，將他們的間隙修改，text 左右對齊 */

@@ -1,0 +1,13 @@
+<ul>
+    <li *ngFor="let catName of catList">
+        <p style="color:red;">{{catName}}</p>
+        <img [src]="catImgSrc" style="width: 100px;" alt="">
+    </li>
+</ul>
+<div [hidden]="false">hidden ex</div>
+<div [hidden]="true">hidden ex</div>
+<div *ngIf="true">ngif ex</div>
+<div *ngIf="false">ngif ex</div>
+<div appHighlight>測試Directive</div>
+<div appMouseOver style="height: 50px;">appMouseOver</div>
+<button mat-button color="primary">Basic</button>

@@ -1,0 +1,219 @@
+/* 通用設定，重置 margin 和 padding，設定 box-sizing 為 border-box，讓邊框和內距包含在元素總寬度中 */
+* {
+    margin: 0px; /* 去除所有元素的外距 */
+    padding: 0; /* 去除所有元素的內距 */
+    box-sizing: border-box; /* 包括內距和邊框在寬度計算內 */
+    text-decoration: none; /* 移除所有文字裝飾（如超連結的底線） */
+    font-family: sans-serif; /* 設定所有文字使用無襯線字體 */
+    font-weight: 500; /* 預設字體的粗細為 500 */
+    /* font-family: sans-serif ; */ /* 預備用字體，作為備選樣式 */
+}
+
+/* 頁面第一部分的樣式 */
+.first {
+    display: flex; /* 使用 flex 排版，使內部元素排列為一行 */
+    height: 11vh; /* 設定區塊高度為螢幕高度的 11% */
+    justify-content: space-between; /* 左右元素分散排列 */
+    margin-top: 5px; /* 與頁面頂部間距 */
+    margin-bottom: 20px; /* 與下方區塊間距 */
+    background-color: #faf6e3; /* 背景顏色設定 */
+}
+
+/* 第一部分左側內容 */
+.first_left {
+    display: flex; /* 使用 flex 排版，內部元素水平排列 */
+    height: 100%; /* 高度填滿父元素 */
+    width: 60%; /* 左側區域佔寬度的 60% */
+    justify-content: space-between; /* 左右元素分散排列 */
+    text-align: center; /* 文字置中（左右方向） */
+}
+
+/* 第一部分右側內容 */
+.first_right {
+    display: flex; /* 使用 flex 排版 */
+    width: 15%; /* 區域寬度為父容器的 15% */
+    height: 100%; /* 高度填滿父元素 */
+    text-align: center; /* 文字置中（左右方向） */
+    margin-right: 40px; /* 與右邊邊界留空 */
+}
+
+/* 滑鼠懸停在 .line 元素上的樣式 */
+.line:hover {
+    background-color: #b59f78; /* 背景顏色變為米黃色 */
+    color: #2a3663; /* 字體顏色變為深藍色 */
+    transition: all 0.5s; /* 加入過渡效果，持續 0.5 秒 */
+    transform: scale(1.1); /* 元素放大 10% */
+    font-size: larger; /* 文字尺寸變大 */
+    font-weight: 1000; /* 字體變粗 */
+}
+
+/* .line 元素的基本樣式 */
+.line {
+    color: #2a3663; /* 字體顏色為深藍色 */
+    align-content: center; /* 上下置中 */
+    text-align: center; /* 文字左右置中 */
+    height: auto; /* 高度自適應 */
+    width: 22%; /* 寬度為父容器的 22% */
+    font-weight: 550; /* 字體中等粗細 */
+}
+
+/* Logo 區域的樣式 */
+.logo {
+    align-content: center; /* 上下置中 */
+    justify-content: center; /* 水平置中 */
+    margin-left: 60px; /* 與左側邊界距離 */
+    margin-right: 20px; /* 與右側邊界距離 */
+}
+
+/* 滑鼠懸停在 Logo 上的效果 */
+.logo:hover {
+    transform: scale(1.25); 
+}
+
+/* 登入與註冊按鈕的樣式 */
+.login, .signup {
+    width: 50%; 
+}
+
+
+/* 第二部分樣式 */
+.second {
+    padding: 20px;
+    text-align: center;
+    background-color: #fefefe;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
+}
+
+.second p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+/* 第三部分主要內容 */
+.main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    gap: 20px; /* 增加左右間距 */
+}
+
+/* 左側主要內容 */
+.main_left {
+    flex-basis: 60%; /* 固定左側寬度 */
+    max-width: 600px;
+    padding: 20px;
+}
+
+.main_left h2 {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.main_left p {
+    font-size: 16px;
+    color: #7f8c8d;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* 右側內容樣式 */
+.main_right {
+    flex-basis: 80%; /* 固定右側寬度 */
+    max-width: 500px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #fafafa;
+    border-left: 1px solid #ddd;
+}
+
+.title{
+    font-size: 22px;
+    color: 	#0080FF;
+    margin-bottom: 10px; 
+}
+
+/* 圖片切換容器樣式 */
+.image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 20px;
+}
+
+.arrow {
+    background-color: #ddd;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 50%;
+}
+
+.arrow:hover {
+    background-color: #bbb;
+}
+
+.content {
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* 動物圖片樣式 */
+.animal-img {
+    max-width: 100%;
+    max-height: 200px; /* 限制圖片高度 */
+    height: auto;
+    object-fit: contain; /* 確保圖片完整顯示，並適應容器 */
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* 指示器樣式 */
+.indicator {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.circle {
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background-color: #ccc;
+}
+
+.circle.filled {
+    background-color: #7f8c8d;
+}
+
+/* 動物詳細資料樣式 */
+.name {
+    font-size: 18px;
+    color: #7f8c8d;
+    font-weight: bold;
+}
+
+.subtitle, .say {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-top: 10px;
+    line-height: 1.5;
+}

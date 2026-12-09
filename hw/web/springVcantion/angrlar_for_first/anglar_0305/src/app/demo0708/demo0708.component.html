@@ -1,0 +1,41 @@
+<div class="container">
+    <div class="search-section">
+        <input type="text" placeholder="Search Users" [formControl]="searchFormCtrl" (input)="onSearch()">
+        <!-- 屬性綁定 -->
+    </div>
+    <div class="form-section">
+        <form [formGroup]="userForm">
+            <div>
+                <label for="userName">Name:</label>
+                <input id="userName" formControlName="userName" type="text">
+            </div>
+            <div>
+                <label for="userAccount">Account:</label>
+                <input id="userAccount" formControlName="userAccount" type="text">
+            </div>
+            <div>
+                <label for="userGender">Gender:</label>
+                <input id="userGender" formControlName="userGender" type="text">
+            </div>
+        </form>
+        <button *ngIf="!isEditMode" (click)="createUser()">Add User</button>
+        <button *ngIf="isEditMode" (click)="updateUser()">Update User</button>
+        <!-- 事件綁定 -->
+    </div>
+    <div class="list-section">
+        <ul>
+            <li *ngFor="let user of filteredUsers"
+                [ngStyle]="{'color': user.userGender === 'M' ? 'blue' : 'pink'}" 
+                [ngClass]="{'male-class': user.userGender === 'M', 'female-class': user.userGender === 'female'}"> 
+                {{ user.userName }} - {{ user.userAccount }} - {{ user.userGender | gender  }}
+                <button (click)="editUser(user)">Edit</button>
+                <button (click)="deleteUser(user.userId)">Delete</button>
+            </li>
+        </ul>
+    </div>
+</div>
+<input type="text" [(ngModel)]="ppp">
+
+<p>{{ ppp }}</p> <!-- 輸出：女生 -->
+
+

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>flex 換行</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+        }
+
+        .wrap{
+            width: 80%;
+            margin: auto;
+            display:flex;
+            /* 換行   => 不能加外距 會影響排版 */
+            flex-wrap: wrap;
+            /* 水平分散式對其 */
+            justify-content: space-around;
+        }
+
+        .box{
+            background-color: #ffe4b5;
+            border: 1px solid #ffecc9;
+            /* 如果 25% => 4欄  , 33% => 3 欄 , 50% => 2欄 */
+            width: 24%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            font-family: sans-serif;
+            font-weight: bold;
+            color: #5e2323;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+        <div class="box">7</div>
+        <div class="box">8</div>
+        <div class="box">9</div>
+        <div class="box">0</div>
+        <div class="box">10</div>
+        <div class="box">11</div>
+        <div class="box">12</div>
+    </div>
+</body>
+</html>

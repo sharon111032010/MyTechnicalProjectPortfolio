@@ -1,0 +1,10 @@
+{
+  "name": "f8_lteratorpattrn",
+  "version": "1.0.0",
+  "description": "疊代器模式",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "sharon",
+  "license": "ISC"
+}

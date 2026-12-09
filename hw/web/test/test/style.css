@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: white; /* 改為白色背景 */
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 50px 20px 30px 20px;
+    background-color: #E6F7FF; /* 淺藍背景區塊保留 */
+}
+
+h1 {
+    font-size: 36px;
+    color: #003366;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+    color: #3399CC;
+}
+
+main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 40px 50px;
+    max-width: 1024px;
+    margin: auto;
+    height: 650px;
+    box-sizing: border-box;
+}
+
+.left-column {
+    width: 48%;
+    padding-right: 30px;
+}
+
+.left-column h2 {
+    font-size: 24px;
+    color: #006699;
+    margin-bottom: 15px;
+}
+
+.left-column p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.right-column {
+    width: 48%;
+    background-color: #F9FCFF; /* 極淡藍背景 */
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #D0E9FF;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+}
+
+.right-column h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #004466;
+}
+
+label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #CCCCCC;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #66CCFF;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #3399FF;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #003366;
+    color: #fff;
+    font-size: 14px;
+}
+

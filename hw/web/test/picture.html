@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<h2>
+    png 動畫重播但有bug 我猜是id 有問題
+</h2>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <img src="/168098038@2x.png" alt="">
+    <img id="apng" src="/168098038@2x.png" alt="APNG">
+
+    <img id="apng" src="/168098038@2x.png" alt="APNG">
+
+    <script>
+        setInterval(() => {
+            const img = document.getElementById('apng');
+            img.src = '/168098038@2x.png?t=' + Date.now();
+        }, 3000);
+    </script>
+</body>
+
+</html>

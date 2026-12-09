@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css3動畫</title>
+    <style>
+        /* 移動動畫 */
+        .run{
+            /* 效果    動畫名稱 秒數 */
+            animation: cuteRUN 3s;
+            /* 動畫播放次數 :infinite 重複播放 */
+            animation-iteration-count: infinite;
+            /* 絕對定位 從頁面最上角開始計算*/
+            position: absolute;            
+            /* 相對定位 */
+
+            /* 動畫延遲 僅限第一次 */
+            animation-delay: 1s;
+
+            /* 以相反方向重播 回到原位 */
+            animation-direction: alternate;
+        }
+        /* 定義       動畫名稱 */
+        @keyframes cuteRUN {
+            0%{left: 0;
+                top: 0;}
+            100%{left:600px;
+                top: 100px;}
+            /* from{top:0;} */
+            /* to{top:300px;} */
+            /* from{left: 0 ;}
+            to{ left: 600px;} */
+        }
+    </style>
+</head>
+<body>
+    <img src="img/images.jpg" alt="cat" class="run" height="250"> 
+</body>
+</html>

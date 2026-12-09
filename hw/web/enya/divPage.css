@@ -1,0 +1,19 @@
+header{
+    background-color: orange;
+}
+nav{
+    background-color: #4400ff;
+    display: flex;
+}
+aside{
+    background-color: aqua;
+}
+article{
+    background-color: brown;
+}
+section{
+    background-color: lime;
+}
+footer{
+    background-color: violet;
+}

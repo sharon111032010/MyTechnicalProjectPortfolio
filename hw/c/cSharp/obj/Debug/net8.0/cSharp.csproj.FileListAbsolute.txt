@@ -1,0 +1,14 @@
+/Users/sharon/doc/sC/cSharp/bin/Debug/net8.0/cSharp
+/Users/sharon/doc/sC/cSharp/bin/Debug/net8.0/cSharp.deps.json
+/Users/sharon/doc/sC/cSharp/bin/Debug/net8.0/cSharp.runtimeconfig.json
+/Users/sharon/doc/sC/cSharp/bin/Debug/net8.0/cSharp.dll
+/Users/sharon/doc/sC/cSharp/bin/Debug/net8.0/cSharp.pdb
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/cSharp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/cSharp.AssemblyInfoInputs.cache
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/cSharp.AssemblyInfo.cs
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/cSharp.csproj.CoreCompileInputs.cache
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/cSharp.dll
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/refint/cSharp.dll
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/cSharp.pdb
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/cSharp.genruntimeconfig.cache
+/Users/sharon/doc/sC/cSharp/obj/Debug/net8.0/ref/cSharp.dll

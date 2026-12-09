@@ -1,0 +1,34 @@
+//執行順序
+然後有 index.ts 要刪掉 package.json 的 => "main": "index.ts",
+1.npm init 
+2.npm install rxjs 
+3.parcel index.html
+
+npm init 問題清單與說明：
+package name:
+📝 你的專案名稱，預設是你目前的資料夾名稱。
+只能用小寫、不能有空格，可以用 - 連接（例如：my-rxjs-app）。
+version:
+📝 專案版本號，預設是 1.0.0。
+建議使用語意化版本（semver），例如：1.0.1、2.1.0。
+description:
+📝 簡短介紹這個專案用途，例如：這是我用 RxJS 寫的範例程式。
+entry point:
+📝 程式的進入點檔案，預設是 index.js。
+如果你會從 main.ts 或 src/app.ts 開始，也可以改這個。
+test command:
+📝 如果有測試指令可以寫在這裡（例如：jest）。
+如果沒有就直接按 Enter。
+git repository:
+📝 專案的 Git 倉庫網址（例如：GitHub repo）。
+沒有就按 Enter。
+keywords:
+📝 關鍵字陣列，用逗號隔開（例：rxjs, observable, async）。
+有助於這個套件在 npm 上被搜尋到（如果你會發佈的話）。
+author:
+📝 作者名字（你自己）。
+license:
+📝 授權條款，預設是 ISC。
+常見的還有 MIT、Apache-2.0，也可以自訂。
+Is this OK? (yes)
+✅ 確認前面填的內容是否正確，按 Enter 表示接受並建立 package.json。

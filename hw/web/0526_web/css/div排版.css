@@ -1,0 +1,57 @@
+*{
+    box-sizing: border-box;
+}
+.wrap{
+    width: 800px ;
+    height: 600px;
+    margin: 0 auto;
+}
+header{
+    background-color: #ff7300;
+    height: 100px;
+    text-align: left;
+}
+nav{
+    background-color: #cb2371;
+    height: 25px;
+    border-top: 5px solid #fff;
+}
+
+.conD{
+    display: flex;
+}
+
+aside{
+    background-color: #f3bce3;
+    width: 250px;
+    height: 300px;
+    border-top: 5px solid #fff;
+}
+article{
+    background-color: #24d6fa;
+    border-top: 5px solid #fff;
+    border-left: 5px solid #fff;
+    width: 550px;
+    height: 300px;
+    /* 設為相對定位(relative) */
+    position: relative;
+}
+section{
+    /* 設為絕對定位(absolute) */
+    position: absolute;
+    background-color: #fae824;
+    /* 上右下左 */
+    margin: 0px 0px 5px 10px; 
+    top: 350px;
+    /* bottom: 650px; */
+    height: 75px;
+    width: 535px;
+    /* margin: 175px 5px 5px 5px; */
+    /* height: 100px; */
+    /* display: flex; */
+}
+footer{
+    background-color: #3a9d15;
+    height: 100px;
+    border-top: 5px solid #fff;
+}

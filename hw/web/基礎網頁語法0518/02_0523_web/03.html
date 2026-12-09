@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>標籤的類型</title>
+    <style>
+        *{
+            font-family: sans-serif;
+        }
+        .box{
+            background-color: coral;
+        }
+
+        .btn{
+            
+            /* 標籤類型 */
+            display: inline-block;
+            /* 背景色 */
+            background-color: bisque;
+            /* 寬度 */
+            width: 144px;
+            /* 文字顏色 */
+            color: #fff;
+            /* 內距 */
+            padding: 10px;
+            /* 文字裝飾效果功能 =>關閉  ex : 超連結底線 */
+            text-decoration: none;
+            /* 文字水平對其居中 */
+            text-align: center;
+            /* 原角 */
+            border-radius: 100px;
+        }
+
+        /* 滑入效果 only>桌機 */
+        .btn:hover{
+            background-color: crimson;
+        }
+        
+        p{
+            background-color: beige;
+            margin: 0;
+            color: chocolate;
+            font-size: 24px;
+            /* display: inline-block; */
+        }
+    </style>
+</head>
+<body>
+    <p>
+        大多 block =>占整行 ex: h1 ,h2 ,p <br>
+        所有的css都可以加 <br>
+    </p>
+    <p> 
+        inline行內標籤 =>寬度 =>>內容決定<br>
+        不能調整設定 : width height<br>
+        無法設定 padding margin<br>
+        ex:img a <br>
+    </p>
+    <p>
+        inline-block =>寬度 =>> 內容決定<br>
+        所有的css都可以加<br>
+    </p>
+    <div class="box">box</div>
+    <p>模擬超連結 => javascript:; <br>
+        # => 連結到網頁最上方<br>
+    </p>
+    <a href="javascript:;" class="btn" target="_blank">btn</a>
+    <a href="#" class="top">TOP</a>
+    
+</body>
+</html>

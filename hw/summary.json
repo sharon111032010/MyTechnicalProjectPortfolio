@@ -1,0 +1,134 @@
+[
+ {
+  "id": "c",
+  "name": "C / C++ 程式設計",
+  "desc": "程式設計、進階程式設計的每週作業、期中考，以及 C#、LeetCode 練習",
+  "files": 206,
+  "folders": [
+   "112_1進階程式設計期中考檔案",
+   "@Hw112_2",
+   "@Hw113_1",
+   "cSharp",
+   "Hw112",
+   "leetcodeTest",
+   "practice112_1",
+   "sCadd",
+   "三下程式設計期中考"
+  ]
+ },
+ {
+  "id": "java",
+  "name": "Java 程式設計",
+  "desc": "Java 課堂練習、OCP 808 認證準備、Android 與 Eclipse 專案",
+  "files": 237,
+  "folders": [
+   "android",
+   "eclipse",
+   "java0201",
+   "java0211",
+   "java0731",
+   "java1130",
+   "java1211",
+   "java809",
+   "javanew",
+   "javaOCP808",
+   "javaTopic",
+   "try",
+   "try1",
+   "try2"
+  ]
+ },
+ {
+  "id": "python",
+  "name": "Python",
+  "desc": "資料結構、資訊安全、多媒體程式設計、作業系統多執行緒、人工智慧、選課系統、聊天機器人等",
+  "files": 238,
+  "folders": [
+   "5_machine_learning",
+   "chatBot",
+   "class",
+   "CourseSelectionSystem",
+   "cpePractice",
+   "data_structure",
+   "exam",
+   "good",
+   "InformationSecurity",
+   "practice",
+   "programHw_2",
+   "PYclass",
+   "人工智慧專五（英二技）",
+   "作業python自動化程式",
+   "作業系統多執行訓",
+   "多媒體程式設計",
+   "多媒體程式設計檔案",
+   "機械手臂"
+  ]
+ },
+ {
+  "id": "web",
+  "name": "網頁設計",
+  "desc": "HTML/CSS 基礎、網頁設計期末專案、Angular 與 RxJS 練習",
+  "files": 590,
+  "folders": [
+   "0526_web",
+   "113_1WebProject",
+   "eclipse_web",
+   "enya",
+   "htmlHw",
+   "onClass",
+   "prg",
+   "springVcantion",
+   "test",
+   "tool",
+   "webBook",
+   "webBooktest",
+   "webOfEclipse_try",
+   "xml",
+   "基礎網頁語法0518"
+  ]
+ },
+ {
+  "id": "verilog",
+  "name": "數位邏輯 Verilog",
+  "desc": "2023 年 5–6 月數位邏輯課堂練習與考試",
+  "files": 40,
+  "folders": [
+   "2023/05/05 練習 1",
+   "2023/05/12 練習 1",
+   "2023/05/19 練習 1",
+   "2023/05/26 練習 1",
+   "2023/06/02 練習 1",
+   "2023/06/09 練習 1",
+   "2023/06/14 練習 1",
+   "2023/05/05 練習 2",
+   "2023/05/12 練習 2",
+   "2023/05/19 練習 2",
+   "2023/05/26 練習 2",
+   "2023/06/02 練習 2",
+   "exam"
+  ]
+ },
+ {
+  "id": "database",
+  "name": "資料庫",
+  "desc": "資料庫課程練習",
+  "files": 1,
+  "folders": []
+ },
+ {
+  "id": "linux",
+  "name": "Linux",
+  "desc": "Linux 指令與腳本練習",
+  "files": 4,
+  "folders": []
+ },
+ {
+  "id": "competition",
+  "name": "競賽：智慧藥盒",
+  "desc": "2022 年智慧藥盒競賽作品：系統架構、海報、成果報告",
+  "files": 12,
+  "folders": [
+   "智慧藥盒_2022-10-20"
+  ]
+ }
+]
