@@ -60,7 +60,7 @@ for f in F:
         idx=next((i for i,l in enumerate(lines) if (start and start in l) or (not start and re.match(r'\s*(def |class |public |int main|std::string|void |module |static )',l))),0)
         body=[l.rstrip() for l in lines[idx:] if l.strip()]
         import textwrap
-        f['snippet']=textwrap.dedent('\n'.join(x[:70] for x in body[:9]))
+        f['snippet']=textwrap.dedent('\n'.join(x[:70] for x in body[:12]))
     if not f.get('period'): f.pop('period',None)
 json.dump(F,open(R+'hw/featured.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print(f'精選作品 {len(F)} 件，已寫入 hw/featured.json')

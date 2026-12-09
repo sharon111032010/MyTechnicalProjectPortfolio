@@ -94,7 +94,7 @@
   ],
   "main": "hw/python/作業系統多執行訓/monopoly_mt2.py",
   "folder": "hw/python/作業系統多執行訓",
-  "snippet": "def deposit_fund(self, amount, who=None):\n    if self.use_fund_lock:\n        acquire_showing_state(self.fund_lock, who, \"等待【基金鎖】…\")\n        try:\n            self._deposit_unsafe(amount, who)\n        finally:\n            self.fund_lock.release()\n    else:\n        self._deposit_unsafe(amount, who)"
+  "snippet": "def deposit_fund(self, amount, who=None):\n    if self.use_fund_lock:\n        acquire_showing_state(self.fund_lock, who, \"等待【基金鎖】…\")\n        try:\n            self._deposit_unsafe(amount, who)\n        finally:\n            self.fund_lock.release()\n    else:\n        self._deposit_unsafe(amount, who)\n    with self.stat_lock:                      # 存款完成後才記入「應有金額」\n        self.fund_expected += amount\ndef _deposit_unsafe(self, amount, who):"
  },
  {
   "id": "1a2b",
@@ -111,7 +111,7 @@
   ],
   "main": "hw/c/@Hw112_2/OneA2BGame/1a2b_2.cpp",
   "folder": "hw/c/@Hw112_2/OneA2BGame",
-  "snippet": "std::string generateRandomNumber() {\n    std::string number;\n    while (number.size() < 4) {\n        char digit = '0' + rand() % 10;\n        if (number.find(digit) == std::string::npos) {\n            number += digit;\n        }\n    }\n    return number;"
+  "snippet": "std::string generateRandomNumber() {\n    std::string number;\n    while (number.size() < 4) {\n        char digit = '0' + rand() % 10;\n        if (number.find(digit) == std::string::npos) {\n            number += digit;\n        }\n    }\n    return number;\n}\n// 计算A和B的数量\nstd::pair<int, int> calculateAB(const std::string& guess, const std::s"
  },
  {
   "id": "maze",
@@ -128,7 +128,7 @@
   ],
   "main": "hw/python/data_structure/H1_2maze.py",
   "folder": "hw/python/data_structure",
-  "snippet": "def read_maze(filename):\n    with open(filename, 'r') as file:\n        width = int(file.readline().strip())  # 讀取迷宮的寬度\n        height = int(file.readline().strip())  # 讀取迷宮的高度\n        maze = []  # 創建一個空的迷宮列表\n        for _ in range(height):\n            maze.append(file.readline().strip().split())  # 讀取每一行迷宮的數據\n    return width, height, maze  # 返回迷宮的寬度、高度和結構\n# DFS 找路徑方法"
+  "snippet": "def read_maze(filename):\n    with open(filename, 'r') as file:\n        width = int(file.readline().strip())  # 讀取迷宮的寬度\n        height = int(file.readline().strip())  # 讀取迷宮的高度\n        maze = []  # 創建一個空的迷宮列表\n        for _ in range(height):\n            maze.append(file.readline().strip().split())  # 讀取每一行迷宮的數據\n    return width, height, maze  # 返回迷宮的寬度、高度和結構\n# DFS 找路徑方法\ndef dfs(maze, start, end, paths, path=[]):\n    path.append(start)  # 將當前位置加入路徑\n    if start == end:  # 如果到達終點"
  },
  {
   "id": "course",
@@ -145,7 +145,7 @@
   ],
   "main": "hw/python/CourseSelectionSystem/chatch.py",
   "folder": "hw/python/CourseSelectionSystem",
-  "snippet": "import requests\nfrom bs4 import BeautifulSoup\nimport csv\nimport time\n# 基本設定\nbase_url = \"https://aisap.nutc.edu.tw/public/day/course_list.aspx\"\nparams = {\n    'sch_dep': 1,\n    'sem': 1132,"
+  "snippet": "import requests\nfrom bs4 import BeautifulSoup\nimport csv\nimport time\n# 基本設定\nbase_url = \"https://aisap.nutc.edu.tw/public/day/course_list.aspx\"\nparams = {\n    'sch_dep': 1,\n    'sem': 1132,\n    'sch_type': 0,\n    'weekday': 1,\n    'start_section': 1,"
  },
  {
   "id": "android",
@@ -161,7 +161,7 @@
   ],
   "main": "hw/java/android/h8_2/MainActivity.java",
   "folder": "hw/java/android",
-  "snippet": "public class MainActivity extends AppCompatActivity {\n    EditText etRateUSD, etRateCNY, etAmount;\n    Button btnSaveRates, btnConvert;\n    RadioButton rbToUSD, rbToCNY;\n    TextView tvResult;\n    SQLiteDatabase db;\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);"
+  "snippet": "public class MainActivity extends AppCompatActivity {\n    EditText etRateUSD, etRateCNY, etAmount;\n    Button btnSaveRates, btnConvert;\n    RadioButton rbToUSD, rbToCNY;\n    TextView tvResult;\n    SQLiteDatabase db;\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        setContentView(R.layout.activity_main);\n        etRateUSD = findViewById(R.id.etRateUSD);\n        etRateCNY = findViewById(R.id.etRateCNY);"
  },
  {
   "id": "java-cal",
@@ -177,7 +177,7 @@
   ],
   "main": "hw/java/java809/cal.java",
   "folder": "hw/java/java809",
-  "snippet": "public void actionPerformed(ActionEvent e){\n    Button btn=(Button)e.getSource();\n    if(btn==btn1){\n        //String s1=ta.getText();\n        lb.setText(lb.getText()+\"1\");\n        btn0.setEnabled(true);\n    }else if(btn==btn2){\n        lb.setText(lb.getText()+\"2\");\n        btn0.setEnabled(true);"
+  "snippet": "public void actionPerformed(ActionEvent e){\n    Button btn=(Button)e.getSource();\n    if(btn==btn1){\n        //String s1=ta.getText();\n        lb.setText(lb.getText()+\"1\");\n        btn0.setEnabled(true);\n    }else if(btn==btn2){\n        lb.setText(lb.getText()+\"2\");\n        btn0.setEnabled(true);\n    }else if(btn==btn3){\n        lb.setText(lb.getText()+\"3\");\n        btn0.setEnabled(true);"
  },
  {
   "id": "csharp",
@@ -193,7 +193,7 @@
   "thumb": "img/hw/csharp.jpg",
   "main": "hw/c/cSharp/hw13/h13_1.cs",
   "folder": "hw/c/cSharp/hw13",
-  "snippet": "class Shape\n{\n    public double Area { get; protected set; } // 面積屬性\n    // 計算面積的方法（虛擬方法，供子類別覆寫）\n    public virtual void ComputeArea()\n    {\n        Area = 0;\n        Console.WriteLine(\"Area is not defined for Shape.\");\n    }"
+  "snippet": "class Shape\n{\n    public double Area { get; protected set; } // 面積屬性\n    // 計算面積的方法（虛擬方法，供子類別覆寫）\n    public virtual void ComputeArea()\n    {\n        Area = 0;\n        Console.WriteLine(\"Area is not defined for Shape.\");\n    }\n}\nclass Rectangle : Shape\n{"
  },
  {
   "id": "verilog",
@@ -210,7 +210,7 @@
   "thumb": "img/hw/verilog.jpg",
   "main": "hw/verilog/EX1_20230602/design.sv",
   "folder": "hw/verilog",
-  "snippet": "module Comparator(I1, I0, O3, O2, O1,O0);\n  input  I1;\n  input  I0;\n  output  O3;\n  output  O2;\n  output  O1;\n  output  O0;\n  reg  O3;\n  reg  O2;"
+  "snippet": "module Comparator(I1, I0, O3, O2, O1,O0);\n  input  I1;\n  input  I0;\n  output  O3;\n  output  O2;\n  output  O1;\n  output  O0;\n  reg  O3;\n  reg  O2;\n  reg  O1;\n  reg  O0;\n  always@(I1 or I0)"
  },
  {
   "id": "pillbox",
