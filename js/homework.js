@@ -11,7 +11,7 @@ function loadFragment(path, id, done) {
 }
 
 const SUBJECT_LABEL = {
-    c: 'C / C++', java: 'Java', python: 'Python', web: '網頁設計',
+    c: 'C / C++ / C#', java: 'Java', python: 'Python', web: '網頁設計',
     verilog: 'Verilog', database: '資料庫', linux: 'Linux', competition: '競賽'
 };
 
@@ -23,64 +23,59 @@ let flatList = [];
 
 /* ---------- 精選作品 ---------- */
 
-const GROUPS = [
-    { kind: 'web', title: '網頁作品' },
-    { kind: 'code', title: '程式作品' },
-    { kind: 'doc', title: '競賽作品' }
-];
+function featCard(f) {
+    const card = document.createElement('article');
+    card.className = 'feat-card';
+    card.dataset.kind = f.kind;
 
-function baseName(p) { return p.split('/').pop(); }
-
-function frameHtml(f) {
-    if (f.kind === 'web') {
-        const view = f.thumb
-            ? `<img src="${encodePath(f.thumb)}" alt="${escapeHtml(f.title)} 的網頁畫面" loading="lazy">`
-            : `<div class="emoji-view" aria-hidden="true">${f.icon || '🌐'}</div>`;
-        return `<div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span class="addr">${escapeHtml(baseName(f.demo))}</span></div>
-            <div class="frame-view">${view}</div></div>`;
-    }
-    const file = baseName(f.main);
-    let view;
+    let media;
     if (f.thumb) {
-        view = `<div class="frame-view ${f.kind === 'doc' ? 'contain' : ''}"><img src="${encodePath(f.thumb)}" alt="${escapeHtml(f.title)}" loading="lazy"></div>`;
+        media = `<img src="${encodePath(f.thumb)}" alt="${escapeHtml(f.title)} 畫面" loading="lazy">`;
+    } else if (f.snippet) {
+        media = `<pre class="snippet"><code>${escapeHtml(f.snippet)}</code></pre>`;
     } else {
-        const lines = (f.snippet || '').split('\n').map(l => `<span>${escapeHtml(l) || ' '}</span>`).join('');
-        view = `<div class="frame-view codeview"><pre class="code" aria-label="${escapeHtml(file)} 程式碼片段">${lines}</pre></div>`;
+        media = `<div class="feat-icon">${f.icon || '💻'}</div>`;
     }
-    return `<div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span class="tab">${escapeHtml(file)}</span></div>${view}</div>`;
-}
+    const lang = f.tags && f.tags[0] ? `<span class="media-badge">${escapeHtml(f.tags[0])}</span>` : '';
 
-function workHtml(f, lead) {
-    const acts = [];
-    if (f.demo) acts.push(`<a class="btn-main sm" href="${encodePath(f.demo)}" target="_blank" rel="noopener">開啟網頁</a>`);
-    if (f.main) acts.push(`<a class="${f.demo ? 'text-link' : 'btn-main sm'}" href="${viewerLink(f.main)}">${f.kind === 'doc' ? '看成果報告' : '看程式碼'}</a>`);
-    if (f.demo && !f.main) acts.push(`<a class="text-link" href="${viewerLink(f.demo)}">看原始碼</a>`);
-    acts.push(`<a class="text-link quiet" href="#${encodeURIComponent(f.folder)}" data-path="${escapeHtml(f.folder)}">看整個資料夾</a>`);
-    const info = `<div>
-            <div class="meta"><b>${escapeHtml((f.tags && f.tags[0]) || SUBJECT_LABEL[f.subject] || f.subject)}</b>${escapeHtml(f.period || '')}</div>
-            <h4 class="${lead ? 'lead-title' : ''}">${escapeHtml(f.title)}</h4>
+    const btns = [];
+    if (f.demo) btns.push(`<a class="btn sm" href="${encodePath(f.demo)}" target="_blank" rel="noopener">開啟網頁</a>`);
+    if (f.main) btns.push(`<a class="btn sm${f.demo ? ' ghost' : ''}" href="${viewerLink(f.main)}">${f.kind === 'doc' ? '看成果報告' : '看程式碼'}</a>`);
+    if (f.demo && !f.main) btns.push(`<a class="btn sm ghost" href="${viewerLink(f.demo)}">看原始碼</a>`);
+    btns.push(`<a class="link-more" href="#${encodeURIComponent(f.folder)}" data-path="${escapeHtml(f.folder)}">整個資料夾 →</a>`);
+
+    card.innerHTML = `
+        <div class="feat-media ${f.thumb ? '' : 'no-thumb'}">${media}${lang}</div>
+        <div class="feat-body">
+            <div class="feat-meta">
+                <span class="subject-tag">${escapeHtml(SUBJECT_LABEL[f.subject] || f.subject)}</span>
+                ${f.period ? `<span class="period">${escapeHtml(f.period)}</span>` : ''}
+            </div>
+            <h3>${escapeHtml(f.title)}</h3>
             <p>${escapeHtml(f.desc)}</p>
-            <div class="stack">${escapeHtml((f.tags || []).join('、'))}</div>
-            <div class="do">${acts.join('')}</div>
+            <div class="tags">${(f.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+            <div class="feat-actions">${btns.join('')}</div>
         </div>`;
-    return `<article class="work${lead ? ' lead' : ''}">${frameHtml(f)}${info}</article>`;
+    card.querySelector('.link-more').addEventListener('click', e => {
+        e.preventDefault();
+        openPath(f.folder, true);
+    });
+    return card;
 }
 
 function renderFeatured() {
-    const box = document.getElementById('featured-groups');
-    box.innerHTML = GROUPS.map(g => {
-        const items = featured.filter(f => f.kind === g.kind);
-        if (!items.length) return '';
-        const [first, ...rest] = items;
-        return `<div class="group"><h3 class="group-title">${g.title}（${items.length}）</h3>
-            ${workHtml(first, true)}
-            ${rest.length ? `<div class="works">${rest.map(f => workHtml(f, false)).join('')}</div>` : ''}
-        </div>`;
-    }).join('');
-    box.querySelectorAll('a[data-path]').forEach(a => a.addEventListener('click', e => {
-        e.preventDefault();
-        openPath(a.dataset.path, true);
-    }));
+    const grid = document.getElementById('feat-grid');
+    grid.innerHTML = '';
+    featured.forEach(f => grid.appendChild(featCard(f)));
+    document.querySelectorAll('#feat-filter .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('#feat-filter .chip').forEach(c => c.classList.toggle('active', c === chip));
+            const k = chip.dataset.kind;
+            grid.querySelectorAll('.feat-card').forEach(c => {
+                c.hidden = !(k === 'all' || c.dataset.kind === k);
+            });
+        });
+    });
 }
 
 /* ---------- 全部作業：檔案樹 ---------- */
@@ -93,7 +88,7 @@ function countFiles(items) {
     return items.reduce((n, x) => n + (x.c ? countFiles(x.c) : 1), 0);
 }
 function star(path) {
-    return featuredPaths.has(path) ? '<span class="star-tag">精選</span>' : '';
+    return featuredPaths.has(path) ? '<span class="star-tag">⭐ 精選</span>' : '';
 }
 
 // 資料夾展開時才產生內容，避免一次塞幾千個節點
@@ -155,22 +150,16 @@ function renderSearch(q) {
 }
 
 async function openSubject(id) {
-    document.querySelectorAll('#tabs button').forEach(b => {
-        const on = b.dataset.id === id;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', on);
-    });
+    document.querySelectorAll('.subject-card').forEach(c => c.classList.toggle('active', c.dataset.id === id));
+    const panel = document.getElementById('panel');
+    panel.hidden = false;
     if (current && current.id === id) return;
-    const s = summary.find(x => x.id === id);
-    document.getElementById('tree').innerHTML = '<p class="empty">載入中…</p>';
+    document.getElementById('tree').innerHTML = '<p class="hint">載入中…</p>';
     const res = await fetch('hw/' + encodeURIComponent(id) + '/_index.json');
     current = await res.json();
     flatList = flatten(current.tree, 'hw/' + current.id, []);
     document.getElementById('panel-title').textContent = current.name;
-    document.getElementById('panel-desc').textContent = s ? s.desc : '';
-    const search = document.getElementById('search');
-    search.hidden = false;
-    search.value = '';
+    document.getElementById('search').value = '';
     renderTree();
 }
 
@@ -181,7 +170,6 @@ async function openPath(path, scroll) {
     document.getElementById('search').value = '';
     if (document.querySelector('#tree .tree') === null) renderTree();
     let target = document.getElementById('panel');
-    document.getElementById('search').value = '';
     for (let i = 3; i <= parts.length; i++) {
         const p = parts.slice(0, i).join('/');
         const el = [...document.querySelectorAll('#tree details, #tree li.file')].find(x => x.dataset.path === p);
@@ -216,32 +204,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     featured.forEach(f => ['folder', 'main', 'demo'].forEach(k => f[k] && featuredPaths.add(f[k])));
 
     const total = summary.reduce((n, s) => n + s.files, 0);
-    document.getElementById('feat-count').textContent = featured.length;
-    document.getElementById('subject-count').textContent = summary.length;
-    document.getElementById('file-count').textContent = total.toLocaleString();
+    document.getElementById('stats').innerHTML =
+        `<div class="stat"><b>${featured.length}</b><span>件精選作品</span></div>` +
+        `<div class="stat"><b>${summary.length}</b><span>個科目</span></div>` +
+        `<div class="stat"><b>${total.toLocaleString()}</b><span>個檔案</span></div>`;
 
     renderFeatured();
 
-    // 科目分頁
-    const tabs = document.getElementById('tabs');
+    const grid = document.getElementById('subjects');
+    grid.innerHTML = '';
     for (const s of summary) {
+        const nFeat = featured.filter(f => f.subject === s.id).length;
         const b = document.createElement('button');
-        b.type = 'button';
+        b.className = 'subject-card';
         b.dataset.id = s.id;
-        b.setAttribute('role', 'tab');
-        b.innerHTML = `${escapeHtml(SUBJECT_LABEL[s.id] || s.name)}<span class="n">${s.files}</span>`;
-        b.addEventListener('click', () => { openSubject(s.id); history.replaceState(null, '', '#' + s.id); });
-        tabs.appendChild(b);
+        b.innerHTML = `<h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.desc)}</p>
+            <div class="counts"><span class="count">${s.files} 個檔案</span>${nFeat ? `<span class="count star">⭐ ${nFeat} 件精選</span>` : ''}</div>`;
+        b.addEventListener('click', async () => {
+            await openSubject(s.id);
+            history.replaceState(null, '', '#' + s.id);
+            document.getElementById('panel').scrollIntoView({ behavior: 'smooth' });
+        });
+        grid.appendChild(b);
     }
 
     // 網址 #python 或 #hw/... 直接打開
     const hash = decodeURIComponent(location.hash.slice(1));
     if (summary.some(s => s.id === hash)) {
         await openSubject(hash);
-        document.getElementById('all').scrollIntoView();
+        document.getElementById('panel').scrollIntoView();
     } else if (hash.startsWith('hw/')) {
         openPath(hash, true);
-    } else {
-        openSubject(summary[0].id);   // 預設先打開第一科，分頁下面不會是空的
     }
 });
