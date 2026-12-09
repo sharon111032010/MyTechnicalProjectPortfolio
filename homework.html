@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap">
-    <link rel="stylesheet" href="./css/homework.css?v=20261209c">
-    <link rel="stylesheet" href="./css/homework-page.css?v=20261209c">
+    <link rel="stylesheet" href="./css/homework.css?v=20261209d">
+    <link rel="stylesheet" href="./css/homework-page.css?v=20261209d">
     <link rel="stylesheet" href="./loadingPort/css/footer.css">
 </head>
 <body class="hw-page">
@@ -21,23 +21,31 @@
             <div class="wrap">
                 <p class="eyebrow">2021 – 2026 · 國立臺中科技大學 資訊工程系 五專部</p>
                 <h1>五專作業</h1>
-                <p class="lead">五年來的課堂作業、練習與競賽作品。上半部是依科目整理的<strong>全部作業</strong>，下半部是挑出來、可以完整展示的<strong>精選作品</strong>，能直接開網頁或看程式。</p>
+                <p class="lead">五年來的課堂作業、練習與競賽作品。上半部是挑出來、可以完整展示的<strong>精選作品</strong>，能直接開網頁或看程式；下半部是依科目整理的<strong>全部作業</strong>。</p>
                 <div class="stats">
                     <div class="stat"><b id="subject-count">–</b><span>個科目</span></div>
                     <div class="stat"><b id="file-count">–</b><span>個檔案</span></div>
                     <div class="stat"><b id="feat-count">–</b><span>件精選作品</span></div>
                 </div>
                 <div class="hero-links">
-                    <a href="#all" class="btn">翻全部作業</a>
-                    <a href="#featured" class="btn ghost">看精選作品</a>
+                    <a href="#featured" class="btn">看精選作品</a>
+                    <a href="#all" class="btn ghost">翻全部作業</a>
                 </div>
+            </div>
+        </section>
+
+        <section class="section" id="featured">
+            <div class="wrap">
+                <h2>精選作品</h2>
+                <p class="sub">挑出來、可以完整展示的作業。網頁作品能直接開啟操作，程式作品可以看完整程式碼。</p>
+                <div id="featured-groups"></div>
             </div>
         </section>
 
         <section class="section" id="all">
             <div class="wrap">
                 <h2>全部作業</h2>
-                <p class="sub">依科目分頁，點資料夾展開、點檔名看程式碼。標 <span class="star-tag">精選</span> 的作品，在下面的精選作品有詳細介紹。</p>
+                <p class="sub">依科目分頁，點資料夾展開、點檔名看程式碼。標 <span class="star-tag">精選</span> 的是上面介紹過的作品。</p>
                 <div class="tabs" id="tabs" role="tablist"></div>
                 <div class="binder" id="panel">
                     <div class="binder-head">
@@ -51,19 +59,11 @@
                 </div>
             </div>
         </section>
-        <section class="section" id="featured">
-            <div class="wrap">
-                <h2>精選作品</h2>
-                <p class="sub">挑出來、可以完整展示的作業。網頁作品能直接開啟操作，程式作品可以看完整程式碼。</p>
-                <div id="featured-groups"></div>
-            </div>
-        </section>
-
     </main>
 
     <div id="footer-placeholder"></div>
 
-    <script src="./js/hw-common.js?v=20261209c"></script>
-    <script src="./js/homework.js?v=20261209c"></script>
+    <script src="./js/hw-common.js?v=20261209d"></script>
+    <script src="./js/homework.js?v=20261209d"></script>
 </body>
 </html>
